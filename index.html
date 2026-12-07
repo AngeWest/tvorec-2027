@@ -19,32 +19,23 @@
       line-height: 1.65;
     }
     h1, h2, h3, .logo { font-family: 'Unbounded', sans-serif; letter-spacing: -0.02em; }
-    .serif-italic {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 1.3em;
-    }
-    .handwritten {
-      font-family: 'Bad Script', cursive;
-      font-size: 1.15rem;
-    }
+    .serif-italic { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 1.3em; }
+    .handwritten { font-family: 'Bad Script', cursive; font-size: 1.15rem; }
     .container { width: min(1140px, 92%); margin: 0 auto; position: relative; z-index: 6; }
 
-    /* Чёрный фон с живым переливающимся градиентом */
     .black-gradient-bg {
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background: linear-gradient(-45deg, #020104, #140624, #05030a, #240a24, #030206);
+      background: linear-gradient(-45deg, #020104, #160728, #05030a, #260a26, #030206);
       background-size: 400% 400%;
       animation: gradientShift 14s ease infinite;
     }
     .glow-spot {
-      position: absolute; border-radius: 50%; filter: blur(90px);
+      position: absolute; border-radius: 50%; filter: blur(95px);
       animation: spotMove 12s ease-in-out infinite alternate;
     }
-    .gs-1 { width: 520px; height: 520px; top: -100px; right: -80px; background: #7e22ce; opacity: 0.32; }
-    .gs-2 { width: 560px; height: 560px; bottom: 10%; left: -120px; background: #be185d; opacity: 0.25; animation-delay: -5s; }
-    .gs-3 { width: 420px; height: 420px; top: 45%; right: 20%; background: #d97706; opacity: 0.18; }
+    .gs-1 { width: 520px; height: 520px; top: -100px; right: -80px; background: #7e22ce; opacity: 0.35; }
+    .gs-2 { width: 560px; height: 560px; bottom: 10%; left: -120px; background: #be185d; opacity: 0.28; animation-delay: -5s; }
+    .gs-3 { width: 420px; height: 420px; top: 45%; right: 20%; background: #d97706; opacity: 0.2; }
     @keyframes gradientShift {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -55,39 +46,24 @@
       100% { transform: translate(-45px, 35px) scale(1.15); }
     }
 
-    /* Сильная плёночная зернистость */
     .strong-grain {
       position: fixed; inset: -10%; width: 120%; height: 120%;
-      z-index: 3; pointer-events: none;
-      opacity: 0.34;
-      mix-blend-mode: overlay;
+      z-index: 3; pointer-events: none; opacity: 0.35; mix-blend-mode: overlay;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://w3.org id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
     }
 
-    /* Слой падающих сверху снежинок и мерцающих звёзд */
-    .sky-layer {
-      position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden;
-    }
+    .sky-layer { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
     .falling-flake {
-      position: absolute;
-      top: -40px;
-      color: #ffffff;
+      position: absolute; top: -40px; color: #ffffff;
       text-shadow: 0 0 10px #f0abfc, 0 0 18px #fde047;
-      user-select: none;
-      animation: snowFall linear infinite;
+      user-select: none; animation: snowFall linear infinite;
     }
     @keyframes snowFall {
-      0% {
-        transform: translateY(-40px) translateX(0px) rotate(0deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(-40px) translateX(0px) rotate(0deg); opacity: 0; }
       10% { opacity: 0.95; }
       50% { transform: translateY(50vh) translateX(25px) rotate(180deg); }
       90% { opacity: 0.9; }
-      100% {
-        transform: translateY(108vh) translateX(-20px) rotate(360deg);
-        opacity: 0;
-      }
+      100% { transform: translateY(108vh) translateX(-20px) rotate(360deg); opacity: 0; }
     }
     .twinkle-star {
       position: absolute; color: #f5d0fe;
@@ -99,32 +75,22 @@
       100% { opacity: 1; transform: scale(1.3) rotate(15deg); }
     }
 
-    /* Навигация */
     .nav {
       display: flex; justify-content: space-between; align-items: center;
       padding: 16px 28px; margin-top: 20px; border-radius: 999px;
       background: rgba(12, 8, 22, 0.78); backdrop-filter: blur(20px);
-      border:
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.8), inset 0 0 18px rgba(255,255,255,0.08);
+    }
+    .logo { font-size: 1rem; font-weight: 900; }
+    .logo span { color: #f0abfc; }
+    .nav-menu { display: flex; gap: 24px; }
+    .nav-menu a { color: #cbbad9; text
 Error 404 (Not Found)!!1
 www.gstatic.com
 
 
-px); }
-    .paperclip {
-      position: absolute; top: -12px; right: 26px;
-      font-size: 1.5rem; color: #fde68a;
-      text-shadow: 0 4px 10px rgba(0,0,0,0.8);
-    }
-
-    /* Секции и сетки для длинного скролла */
-    .section { padding: 68px 0; }
-    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
-    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; color: #fde68a; letter-spacing: 0.14em; margin-bottom: 10px; }
-    .sec-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-bottom: 12px; }
-    .sec-head p { color: #b8a6cc; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+epeat(2, 1fr); gap: 24px; }
 
     .tag { font-size: 0.76rem; font-weight: 700; color: #f0abfc; margin-bottom: 8px; }
     .card-title { font-size: 1.12rem; margin-bottom: 10px; }
@@ -132,28 +98,48 @@ px); }
     .wool-card .btn, .notebook-card .btn { margin-top: auto; width: 100%; text-align: center; }
 
     .full-banner {
-      margin-top: 28px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+      margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
       border-color: rgba(253, 230, 138, 0.45);
     }
 
-    /* Блок «Маршрут участника» */
     .step-badge {
       display: inline-flex; align-items: center; justify-content: center;
       width: 38px; height: 38px; border-radius: 50%;
-      background: rgba(240, 171, 252, 0.18); border: 1px solid #f0abfc; 1
-
-
-px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.8), inset 0 0 18px rgba(255,255,255,0.08);
+      background: rgba(240, 171, 252, 0.18); border: 1px solid #f0abfc;
+      font-family: 'Unbounded', sans-serif; font-size: 0.85rem; color: #fde68a;
+      margin-bottom: 14px;
     }
-    .logo { font-size: 1rem; font-weight: 900; }
-    .logo span { color: #f0abfc; }
-    .nav-menu { display: flex; gap: 24px; }
-    .nav-menu a { color: #cbbad9; text-decoration: none; font-size: 0.88rem; transition: 0.2s; }
+
+    footer {
+      margin-top: 70px; padding: 36px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(3, 2, 6, 0.9);
+      text-align: center; color: #9c89b3; font-size: 0.88rem;
+      position: relative; z-index: 6;
+    }
+
+    max-width: 900px {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-menu { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="black-gradient-bg">
+    <div class="glow-spot gs-1"></div>
+    <div class="glow-spot gs-2"></div>
+    <div class="glow-spot gs-3"></div>
+  </div>
+  <div class="strong-grain"></div>
+  <div class="sky-layer" id="skyLayer"></div>
+
+  <div class="container">
+    <nav class="nav">-decorat
+
+
+ion: none; font-size: 0.88rem; transition: 0.2s; }
     .nav-menu a:hover { color: #fff; }
 
-    /* Пушистая кнопка */
     .btn {
       display: inline-block; padding: 15px 30px; border-radius: 999px;
       font-family: 'Unbounded', sans-serif; font-size: 0.8rem; font-weight: 700;
@@ -164,11 +150,7 @@ px solid rgba(255, 255, 255, 0.18);
     }
     .btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 36px rgba(251, 191, 36, 0.55); }
 
-    /* Первый экран с БОЛЬШИМ названием */
-    .hero {
-      padding: 84px 0 70px;
-      text-align: center;
-    }
+    .hero { padding: 84px 0 70px; text-align: center; }
     .badge {
       display: inline-block; padding: 8px 20px; border-radius: 999px;
       font-size: 0.82rem; font-weight: 600; color: #f5d0fe;
@@ -176,40 +158,22 @@ px solid rgba(255, 255, 255, 0.18);
       margin-bottom: 24px;
     }
     .mega-title {
-      font-size: clamp(2.8rem, 7.2vw, 6.2rem);
-      font-weight: 900;
-      line-height: 1.02;
-      text-transform: uppercase;
-      margin-bottom: 16px;
+      font-size: clamp(2.8rem, 7.2vw, 6.2rem); font-weight: 900; line-height: 1.02;
+      text-transform: uppercase; margin-bottom: 16px;
       background: linear-gradient(120deg, #ffffff 15%, #f5d0fe 55%, #fde68a 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 12px 32px rgba(232, 121, 249, 0.28));
     }
-    .hero-slogan {
-      font-size: clamp(1.3rem, 2.8vw, 2.1rem);
-      color: #f3e8ff;
-      margin-bottom: 22px;
-    }
-    .hero-desc {
-      max-width: 680px; margin: 0 auto 36px;
-      color: #b8a6cc; font-size: 1.05rem;
-    }
+    .hero-slogan { font-size: clamp(1.3rem, 2.8vw, 2.1rem); color: #f3e8ff; margin-bottom: 22px; }
+    .hero-desc { max-width: 680px; margin: 0 auto 36px; color: #b8a6cc; font-size: 1.05rem; }
 
-    /* СТИЛЬ 1: Мягкие плашки под ШЕРСТЬ / МЕХ */
     .wool-card {
-      position: relative;
-      border-radius: 36px;
+      position: relative; border-radius: 36px;
       background: radial-gradient(circle at 25% 20%, rgba(245, 208, 254, 0.16), rgba(32, 16, 56, 0.72) 60%, rgba(10, 6, 18, 0.92) 100%);
       backdrop-filter: blur(22px);
       border: 1.5px solid rgba(255, 255, 255, 0.2);
-      box-shadow:
-        0 24px 55px rgba(0, 0, 0, 0.85),
-        0 0 32px rgba(232, 121, 249, 0.16),
-        inset 0 0 26px rgba(255, 255, 255, 0.16),
-        inset 0 6px 16px rgba(245, 208, 254, 0.22);
-      padding: 32px;
-      display: flex; flex-direction: column;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85), 0 0 32px rgba(232, 121, 249, 0.16), inset 0 0 26px rgba(255, 255, 255, 0.16), inset 0 6px 16px rgba(245, 208, 254, 0.22);
+      padding: 32px; display: flex; flex-direction: column;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     .wool-card::after {
@@ -219,24 +183,30 @@ px solid rgba(255, 255, 255, 0.18);
     }
     .wool-card:hover {
       transform: translateY(-6px);
-      box-shadow:
-        0 30px 65px rgba(0, 0, 0, 0.95),
-        0 0 46px rgba(240, 171, 252, 0.32),
-        inset 0 0 34px rgba(255, 255, 255, 0.24);
+      box-shadow: 0 30px 65px rgba(0, 0, 0, 0.95), 0 0 46px rgba(240, 171, 252, 0.32), inset 0 0 34px rgba(255, 255, 255, 0.24);
     }
 
-    /* СТИЛЬ 2: Плашки под БЛОКНОТ (тёмная бумага в линейку + скрепка + стикер) */
     .notebook-card {
-      position: relative;
-      border-radius: 18px;
-      background-color: #0e0b16;
+      position: relative; border-radius: 18px; background-color: #0e0b16;
       background-image:
         linear-gradient(90deg, transparent 34px, rgba(236, 72, 153, 0.38) 34px, rgba(236, 72, 153, 0.38) 36px, transparent 36px),
         repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(255, 255, 255, 0.08) 30px);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.85);
-      padding: 34px 28px 28px 50px;
-      display: flex; flex-direction: column;
+      padding: 34px 28px 28px 50px; display: flex; flex-direction: column;
       transition: transform 0.25s ease;
     }
-    .notebook-card:hover { transform: rotate(-0.8deg) translateY(-5
+    .notebook-card:hover { transform: rotate(-0.8deg) translateY(-5px); }
+    .paperclip {
+      position: absolute; top: -12px; right: 26px; font-size: 1.5rem; color: #fde68a;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.8);
+    }
+
+    .section { padding: 68px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; color: #fde68a; letter-spacing: 0.14em; margin-bottom: 10px; }
+    .sec-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-bottom: 12px; }
+    .sec-head p { color: #b8a6cc; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: r
