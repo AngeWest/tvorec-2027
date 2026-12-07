@@ -1,212 +1,124 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ТВОРЕЦ ЭПОХИ // 26 — Жить и создавать в России</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #030206;
-      color: #f8f5ff;
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.65;
-    }
-    h1, h2, h3, .logo { font-family: 'Unbounded', sans-serif; letter-spacing: -0.02em; }
-    .serif-italic { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 1.3em; }
-    .handwritten { font-family: 'Bad Script', cursive; font-size: 1.15rem; }
-    .container { width: min(1140px, 92%); margin: 0 auto; position: relative; z-index: 6; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТВОРЕЦ ЭПОХИ // 26 — Жить и создавать в России</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#030206;color:#f8f5ff;overflow-x:hidden;line-height:1.6}
+h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
+.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.32em}
+.hand{font-family:'Bad Script',cursive;font-size:1.15rem;color:#fde68a}
+.wrap{width:min(1120px,92%);margin:0 auto;position:relative;z-index:5}
 
-    .black-gradient-bg {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background: linear-gradient(-45deg, #020104, #160728, #05030a, #260a26, #030206);
-      background-size: 400% 400%;
-      animation: gradientShift 14s ease infinite;
-    }
-    .glow-spot {
-      position: absolute; border-radius: 50%; filter: blur(95px);
-      animation: spotMove 12s ease-in-out infinite alternate;
-    }
-    .gs-1 { width: 520px; height: 520px; top: -100px; right: -80px; background: #7e22ce; opacity: 0.35; }
-    .gs-2 { width: 560px; height: 560px; bottom: 10%; left: -120px; background: #be185d; opacity: 0.28; animation-delay: -5s; }
-    .gs-3 { width: 420px; height: 420px; top: 45%; right: 20%; background: #d97706; opacity: 0.2; }
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    @keyframes spotMove {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-45px, 35px) scale(1.15); }
-    }
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(-45deg,#020104,#1b0730,#05030a,#2b0b29,#030206);background-size:400% 400%;animation:grad 12s ease infinite}
+@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
-    .strong-grain {
-      position: fixed; inset: -10%; width: 120%; height: 120%;
-      z-index: 3; pointer-events: none; opacity: 0.35; mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://w3.org id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
-    }
+.grain{position:fixed;inset:-10%;width:120%;height:120%;z-index:2;pointer-events:none;opacity:.36;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://w3.org id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 
-    .sky-layer { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
-    .falling-flake {
-      position: absolute; top: -40px; color: #ffffff;
-      text-shadow: 0 0 10px #f0abfc, 0 0 18px #fde047;
-      user-select: none; animation: snowFall linear infinite;
-    }
-    @keyframes snowFall {
-      0% { transform: translateY(-40px) translateX(0px) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.95; }
-      50% { transform: translateY(50vh) translateX(25px) rotate(180deg); }
-      90% { opacity: 0.9; }
-      100% { transform: translateY(108vh) translateX(-20px) rotate(360deg); opacity: 0; }
-    }
-    .twinkle-star {
-      position: absolute; color: #f5d0fe;
-      text-shadow: 0 0 12px #e879f9, 0 0 22px #fbbf24;
-      animation: starBlink 2.6s ease-in-out infinite alternate;
-    }
-    @keyframes starBlink {
-      0% { opacity: 0.15; transform: scale(0.7); }
-      100% { opacity: 1; transform: scale(1.3) rotate(15deg); }
-    }
+.sky{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-30px;color:#fff;text-shadow:0 0 10px #f0abfc,0 0 18px #fde047;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(106vh) rotate(360deg);opacity:0}}
+.star{position:absolute;color:#f5d0fe;text-shadow:0 0 12px #e879f9;animation:blink 2.5s ease-in-out infinite alternate}
+@keyframes blink{0%{opacity:.15;transform:scale(.7)}100%{opacity:1;transform:scale(1.3)}}
 
-    .nav {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 28px; margin-top: 20px; border-radius: 999px;
-      background: rgba(12, 8, 22, 0.78); backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.8), inset 0 0 18px rgba(255,255,255,0.08);
-    }
-    .logo { font-size: 1rem; font-weight: 900; }
-    .logo span { color: #f0abfc; }
-    .nav-menu { display: flex; gap: 24px; }
-    .nav-menu a { color: #cbbad9; text
-Error 404 (Not Found)!!1
-www.gstatic.com
+.nav{display:flex;justify-content:space-between;align-items:center;padding:15px 26px;margin-top:18px;border-radius:999px;background:rgba(14,9,26,.8);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.18)}
+.logo{font-size:.95rem;font-weight:900}
+.logo span{color:#f0abfc}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-family:'Unbounded',sans-serif;font-size:.78rem;font-weight:700;text-decoration:none;color:#090412;background:linear-gradient(120deg,#fae8ff,#f0abfc,#fcd34d);box-shadow:0 10px 26px rgba(232,121,249,.45),inset 0 2px 6px #fff;transition:.25s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
 
+.hero{padding:80px 0 60px;text-align:center}
+.badge{display:inline-block;padding:8px 18px;border-radius:999px;font-size:.8rem;color:#f5d0fe;background:rgba(255,255,255,.06);border:1px solid rgba(240,171,252,.35);margin-bottom:22px}
+.mega{font-size:clamp(2.8rem,7.5vw,6.2rem);font-weight:900;line-height:1.02;margin-bottom:16px;background:linear-gradient(120deg,#fff 15%,#f5d0fe 55%,#fde68a 95%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 12px 30px rgba(232,121,249,.3))}
+.slogan{font-size:clamp(1.3rem,2.8vw,2rem);margin-bottom:20px}
+.desc{max-width:660px;margin:0 auto 34px;color:#cbbad9}
 
-epeat(2, 1fr); gap: 24px; }
+.sec{padding:64px 0}
+.head{text-align:center;max-width:700px;margin:0 auto 40px}
+.head h2{font-size:clamp(1.6rem,3.3vw,2.4rem);margin-bottom:10px}
+.head p{color:#b8a6cc}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 
-    .tag { font-size: 0.76rem; font-weight: 700; color: #f0abfc; margin-bottom: 8px; }
-    .card-title { font-size: 1.12rem; margin-bottom: 10px; }
-    .card-text { color: #cbbad9; font-size: 0.93rem; margin-bottom: 22px; }
-    .wool-card .btn, .notebook-card .btn { margin-top: auto; width: 100%; text-align: center; }
+.wool{position:relative;border-radius:36px;padding:30px;display:flex;flex-direction:column;background:radial-gradient(circle at 25% 20%,rgba(245,208,254,.18),rgba(30,14,52,.78) 60%,rgba(8,4,16,.95));backdrop-filter:blur(20px);border:1.5px solid rgba(255,255,255,.22);box-shadow:0 24px 50px rgba(0,0,0,.85),0 0 30px rgba(232,121,249,.18),inset 0 0 26px rgba(255,255,255,.18);transition:.3s}
+.wool:hover{transform:translateY(-6px);box-shadow:0 30px 60px #000,0 0 45px rgba(240,171,252,.35),inset 0 0 32px rgba(255,255,255,.26)}
 
-    .full-banner {
-      margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
-      border-color: rgba(253, 230, 138, 0.45);
-    }
+.note{position:relative;border-radius:18px;padding:32px 26px 26px 48px;display:flex;flex-direction:column;background-color:#0e0b16;background-image:linear-gradient(90deg,transparent 34px,rgba(236,72,153,.4) 34px,rgba(236,72,153,.4) 36px,transparent 36px),repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(255,255,255,.08) 30px);border:1px solid rgba(255,255,255,.18);box-shadow:0 22px 45px rgba(0,0,0,.85);transition:.25s}
+.note:hover{transform:rotate(-.8deg) translateY(-5px)}
+.clip{position:absolute;top:-12px;right:24px;font-size:1.5rem}
 
-    .step-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 38px; height: 38px; border-radius: 50%;
-      background: rgba(240, 171, 252, 0.18); border: 1px solid #f0abfc;
-      font-family: 'Unbounded', sans-serif; font-size: 0.85rem; color: #fde68a;
-      margin-bottom: 14px;
-    }
+.tag{font-size:.75rem;font-weight:700;color:#fde68a;margin-bottom:8px}
+.wool h3,.note h3{font-size:1.1rem;margin-bottom:10px}
+.wool p,.note p{color:#cbbad9;font-size:.92rem;margin-bottom:20px}
+.wool .btn{margin-top:auto;width:100%;text-align:center}
 
-    footer {
-      margin-top: 70px; padding: 36px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(3, 2, 6, 0.9);
-      text-align: center; color: #9c89b3; font-size: 0.88rem;
-      position: relative; z-index: 6;
-    }
+.banner{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;border-color:rgba(253,230,138,.45)}
+.banner .btn{width:auto}
 
-    max-width: 900px {
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .nav-menu { display: none; }
-    }
-  </style>
+footer{margin-top:60px;padding:34px 0;border-top:1px solid rgba(255,255,255,.12);text-align:center;color:#9c89b3;font-size:.86rem}
+@media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <div class="black-gradient-bg">
-    <div class="glow-spot gs-1"></div>
-    <div class="glow-spot gs-2"></div>
-    <div class="glow-spot gs-3"></div>
-  </div>
-  <div class="strong-grain"></div>
-  <div class="sky-layer" id="skyLayer"></div>
+<div class="bg"></div>
+<div class="grain"></div>
+<div class="sky" id="sky"></div>
 
-  <div class="container">
-    <nav class="nav">-decorat
+<div class="wrap">
+  <nav class="nav">
+    <div class="logo">✦ ТВОРЕЦ ЭПОХИ <span>// 26</span></div>
+    <a href="#tests" class="btn">Пройти скан</a>
+  </nav>
 
+  <section class="hero">
+    <div class="badge">✦ Федеральный трек • Жить и создавать в России ✦</div>
+    <h1 class="mega">ТВОРЕЦ ЭПОХИ</h1>
+    <div class="slogan">Время не ждут. <span class="serif">Временем становятся</span> ✦</div>
+    <p class="desc">Федеральная платформа самоопределения для подростков и студентов. Без школьных оценок — только глубокая психология внутренней опоры и твоя реальная роль в созидании страны.</p>
+    <a href="#tests" class="btn">✦ Выбрать тест</a>
+  </section>
 
-ion: none; font-size: 0.88rem; transition: 0.2s; }
-    .nav-menu a:hover { color: #fff; }
+  <section class="sec">
+    <div class="head">
+      <div class="tag">✦ ДНЕВНИК СОЗИДАТЕЛЯ ✦</div>
+      <h2>Три ступени <span class="serif">программы</span></h2>
+      <p>Заметки на полях твоего пути в программе «Жить и создавать в России»</p>
+    </div>
+    <div class="grid3">
+      <div class="note"><span class="clip">📎</span><div class="tag">ЗАПИСЬ 01 • ЖИТЬ</div><h3>Внутренняя опора</h3><p>Учимся слышать себя, управлять тревогой перед выбором и не ломаться под давлением чужих ожиданий.</p><span class="hand">«Сначала найди опору внутри...» ✦</span></div>
+      <div class="note"><span class="clip">📎</span><div class="tag">ЗАПИСЬ 02 • СОЗДАВАТЬ</div><h3>Сила действия</h3><p>Переводим энергию в реальную социальную практику: находим свою роль в команде и запускаем инициативы.</p><span class="hand">«...потом меняй мир вокруг» ✦</span></div>
+      <div class="note"><span class="clip">📎</span><div class="tag">ЗАПИСЬ 03 • В РОССИИ</div><h3>Масштаб страны</h3><p>Соединяем твой талант с возможностями родного региона, вуза и федеральных молодёжных сообществ.</p><span class="hand">«Твой код в истории страны» ✦</span></div>
+    </div>
+  </section>
 
-    .btn {
-      display: inline-block; padding: 15px 30px; border-radius: 999px;
-      font-family: 'Unbounded', sans-serif; font-size: 0.8rem; font-weight: 700;
-      text-decoration: none; border: none; cursor: pointer; color: #090412;
-      background: linear-gradient(120deg, #fae8ff 0%, #f0abfc 50%, #fcd34d 100%);
-      box-shadow: 0 10px 28px rgba(232, 121, 249, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.95);
-      transition: 0.25s;
-    }
-    .btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 36px rgba(251, 191, 36, 0.55); }
+  <section id="tests" class="sec">
+    <div class="head">
+      <div class="tag">✦ ИНТЕРАКТИВНАЯ ДИАГНОСТИКА ✦</div>
+      <h2>Выбери свой <span class="serif">скан</span></h2>
+      <p>Переходи в Яндекс Форму и получи свой цифровой архетип без оценок</p>
+    </div>
+    <div class="grid3">
+      <div class="wool"><div class="tag">✦ Вариация 01 • Модуль «Жить»</div><h3>Психологический радар</h3><p>Как ты держишь удар в ситуации выбора, откуда черпаешь силу и что защищает от выгорания (5 вопросов).</p><a href="#" target="_blank" class="btn">Пройти в Яндекс Формах</a></div>
+      <div class="wool"><div class="tag">✦ Вариация 02 • Модуль «Создавать»</div><h3>Социальный вектор</h3><p>Какая роль в команде раскрывает твой потенциал и через какие проекты ты меняешь среду (5 вопросов).</p><a href="#" target="_blank" class="btn">Пройти в Яндекс Формах</a></div>
+      <div class="wool"><div class="tag">✦ Вариация 03 • Модуль «В России»</div><h3>Навигатор масштаба</h3><p>Где твоя точка максимального влияния: локальные проекты в городе, вуз или федеральная повестка (5 вопросов).</p><a href="#" target="_blank" class="btn">Пройти в Яндекс Формах</a></div>
+    </div>
+    <div class="wool banner">
+      <div><div class="tag">✦ КОМПЛЕКСНЫЙ РЕЖИМ • 3 В 1</div><h3>Полный скан «Творца Эпохи» (15 вопросов)</h3><p style="margin-bottom:0">Объединяет психологию, социальную роль и масштаб в единый паспорт личности.</p></div>
+      <a href="#" target="_blank" class="btn">Запустить полный скан</a>
+    </div>
+  </section>
 
-    .hero { padding: 84px 0 70px; text-align: center; }
-    .badge {
-      display: inline-block; padding: 8px 20px; border-radius: 999px;
-      font-size: 0.82rem; font-weight: 600; color: #f5d0fe;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(240, 171, 252, 0.35);
-      margin-bottom: 24px;
-    }
-    .mega-title {
-      font-size: clamp(2.8rem, 7.2vw, 6.2rem); font-weight: 900; line-height: 1.02;
-      text-transform: uppercase; margin-bottom: 16px;
-      background: linear-gradient(120deg, #ffffff 15%, #f5d0fe 55%, #fde68a 95%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 12px 32px rgba(232, 121, 249, 0.28));
-    }
-    .hero-slogan { font-size: clamp(1.3rem, 2.8vw, 2.1rem); color: #f3e8ff; margin-bottom: 22px; }
-    .hero-desc { max-width: 680px; margin: 0 auto 36px; color: #b8a6cc; font-size: 1.05rem; }
-
-    .wool-card {
-      position: relative; border-radius: 36px;
-      background: radial-gradient(circle at 25% 20%, rgba(245, 208, 254, 0.16), rgba(32, 16, 56, 0.72) 60%, rgba(10, 6, 18, 0.92) 100%);
-      backdrop-filter: blur(22px);
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85), 0 0 32px rgba(232, 121, 249, 0.16), inset 0 0 26px rgba(255, 255, 255, 0.16), inset 0 6px 16px rgba(245, 208, 254, 0.22);
-      padding: 32px; display: flex; flex-direction: column;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .wool-card::after {
-      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-      opacity: 0.28; mix-blend-mode: soft-light;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://w3.org id='wool'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23wool)'/%3E%3C/svg%3E");
-    }
-    .wool-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 30px 65px rgba(0, 0, 0, 0.95), 0 0 46px rgba(240, 171, 252, 0.32), inset 0 0 34px rgba(255, 255, 255, 0.24);
-    }
-
-    .notebook-card {
-      position: relative; border-radius: 18px; background-color: #0e0b16;
-      background-image:
-        linear-gradient(90deg, transparent 34px, rgba(236, 72, 153, 0.38) 34px, rgba(236, 72, 153, 0.38) 36px, transparent 36px),
-        repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(255, 255, 255, 0.08) 30px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.85);
-      padding: 34px 28px 28px 50px; display: flex; flex-direction: column;
-      transition: transform 0.25s ease;
-    }
-    .notebook-card:hover { transform: rotate(-0.8deg) translateY(-5px); }
-    .paperclip {
-      position: absolute; top: -12px; right: 26px; font-size: 1.5rem; color: #fde68a;
-      text-shadow: 0 4px 10px rgba(0,0,0,0.8);
-    }
-
-    .section { padding: 68px 0; }
-    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
-    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; color: #fde68a; letter-spacing: 0.14em; margin-bottom: 10px; }
-    .sec-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-bottom: 12px; }
-    .sec-head p { color: #b8a6cc; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .grid-2 { display: grid; grid-template-columns: r
+  <section class="sec">
+    <div class="head">
+      <div class="tag">✦ СИСТЕМА КООРДИНАТ ✦</div>
+      <h2>4 архетипа <span class="serif">Творца Эпохи</span></h2>
+      <p>Каждый участник получает профиль действия вместо скучных баллов</p>
+    </div>
+    <div class="grid2">
+      <div class="wool"><div class="tag">✦ АРХЕТИП 01</div><h3>ЗОДЧИЙ БУДУЩЕГО</h3><p style="margin-bottom:0">Стратег и методолог. Превращает хаос идей в чёткую систему и строит социальные проекты на годы вперёд.</p></div>
+      <div class="note"><span class="clip">✦</span><div class="tag">АРХЕТИП 02</div><h3>СЕРДЦЕ ПОКОЛЕНИЯ</h3><p style="margin-bottom:0">Лидер сообществ и наставник. Объединяет людей вокруг общих смыслов и создаёт атмосферу доверия.</p></div>
+      <div class="note"><span class="clip">✦</span><div class="tag">АРХЕТИП 03</div><h3>АВАНГАРД ЭПОХИ</h3><p style="margin-bottom:0">Визионер и медиа-творец. Задаёт новый культурный код и говорит с поколением на его языке.</p></div>
