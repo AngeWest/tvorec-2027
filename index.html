@@ -3,122 +3,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ТВОРЕЦ ЭПОХИ // 26 — Жить и создавать в России</title>
+<title>ТВОРЕЦ ЭПОХИ // 26 — Цифровой журнал самоопределения</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:#030206;color:#f8f5ff;overflow-x:hidden;line-height:1.6}
+body{font-family:'Inter',sans-serif;background:#030206;color:#f8f5ff;overflow-x:hidden;line-height:1.65}
 h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
-.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.32em}
+.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3em}
 .hand{font-family:'Bad Script',cursive;font-size:1.15rem;color:#fde68a}
-.wrap{width:min(1120px,92%);margin:0 auto;position:relative;z-index:5}
+.wrap{width:min(1160px,92%);margin:0 auto;position:relative;z-index:5}
 
-.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(-45deg,#020104,#1b0730,#05030a,#2b0b29,#030206);background-size:400% 400%;animation:grad 12s ease infinite}
+/* Переливающийся чёрно-лилово-лазурный фон */
+.bg{
+  position:fixed;inset:0;z-index:0;
+  background:linear-gradient(-45deg,#020105,#190830,#061124,#2b0a29,#030206);
+  background-size:400% 400%;
+  animation:grad 11s ease infinite;
+}
 @keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
-.grain{position:fixed;inset:-10%;width:120%;height:120%;z-index:2;pointer-events:none;opacity:.36;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://w3.org id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+/* Очень сильная плёночная зернистость */
+.grain{
+  position:fixed;inset:-10%;width:120%;height:120%;z-index:2;pointer-events:none;
+  opacity:.52;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://w3.org id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
 
-.sky{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-.flake{position:absolute;top:-30px;color:#fff;text-shadow:0 0 10px #f0abfc,0 0 18px #fde047;animation:fall linear infinite}
-@keyframes fall{0%{transform:translateY(-30px) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(106vh) rotate(360deg);opacity:0}}
-.star{position:absolute;color:#f5d0fe;text-shadow:0 0 12px #e879f9;animation:blink 2.5s ease-in-out infinite alternate}
-@keyframes blink{0%{opacity:.15;transform:scale(.7)}100%{opacity:1;transform:scale(1.3)}}
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 
-.nav{display:flex;justify-content:space-between;align-items:center;padding:15px 26px;margin-top:18px;border-radius:999px;background:rgba(14,9,26,.8);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.18)}
-.logo{font-size:.95rem;font-weight:900}
-.logo span{color:#f0abfc}
-.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-family:'Unbounded',sans-serif;font-size:.78rem;font-weight:700;text-decoration:none;color:#090412;background:linear-gradient(120deg,#fae8ff,#f0abfc,#fcd34d);box-shadow:0 10px 26px rgba(232,121,249,.45),inset 0 2px 6px #fff;transition:.25s}
-.btn:hover{transform:translateY(-2px) scale(1.02)}
+/* Навигация */
+.nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 28px;margin-top:18px;border-radius:999px;
+  background:rgba(12,8,24,.78);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.18);
+}
+.logo{font-size:.95rem;font-weight:900;letter-spacing:.03em}
+.logo span{color:#f9a8d4}
 
-.hero{padding:80px 0 60px;text-align:center}
-.badge{display:inline-block;padding:8px 18px;border-radius:999px;font-size:.8rem;color:#f5d0fe;background:rgba(255,255,255,.06);border:1px solid rgba(240,171,252,.35);margin-bottom:22px}
-.mega{font-size:clamp(2.8rem,7.5vw,6.2rem);font-weight:900;line-height:1.02;margin-bottom:16px;background:linear-gradient(120deg,#fff 15%,#f5d0fe 55%,#fde68a 95%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 12px 30px rgba(232,121,249,.3))}
-.slogan{font-size:clamp(1.3rem,2.8vw,2rem);margin-bottom:20px}
-.desc{max-width:660px;margin:0 auto 34px;color:#cbbad9}
+.btn{
+  display:inline-block;padding:15px 30px;border-radius:999px;
+  font-family:'Unbounded',sans-serif;font-size:.78rem;font-weight:700;
+  text-decoration:none;color:#090412;
+  background:linear-gradient(120deg,#fbcfe8 0%,#e0f2fe 50%,#fde68a 100%);
+  box-shadow:0 10px 28px rgba(244,114,182,.42),inset 0 2px 6px #fff;
+  transition:.25s;
+}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 36px rgba(147,197,253,.55)}
 
-.sec{padding:64px 0}
-.head{text-align:center;max-width:700px;margin:0 auto 40px}
-.head h2{font-size:clamp(1.6rem,3.3vw,2.4rem);margin-bottom:10px}
-.head p{color:#b8a6cc}
+/* Титульный экран с гигантским облачным заголовком и моушн-каллиграфией */
+.hero{
+  min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:48px 0 60px;position:relative;
+}
+.badge{
+  display:inline-block;padding:8px 20px;border-radius:999px;font-size:.78rem;
+  letter-spacing:.1em;text-transform:uppercase;color:#fbcfe8;
+  background:rgba(255,255,255,.06);border:1px solid rgba(249,168,212,.38);
+  margin-bottom:20px;
+}
+
+/* Гигантский заголовок с фактурой мягких розово-голубых облаков */
+.cloud-mega{
+  font-size:clamp(3.3rem,10.2vw,8.6rem);
+  font-weight:900;
+  line-height:.94;
+  text-transform:uppercase;
+  letter-spacing:-0.03em;
+  margin-bottom:10px;
+  background:
+    radial-gradient(circle at 20% 30%, #ffffff 0%, #fbcfe8 28%, transparent 55%),
+    radial-gradient(circle at 75% 25%, #bae6fd 0%, #93c5fd 35%, transparent 60%),
+    radial-gradient(circle at 50% 80%, #f9a8d4 0%, #e0f2fe 45%, #fbcfe8 100%);
+  background-color:#fbcfe8;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:url(#cloudPuff) drop-shadow(0 0 28px rgba(249,168,212,.55)) drop-shadow(0 14px 35px rgba(147,197,253,.45));
+  animation:cloudFloat 6s ease-in-out infinite alternate;
+}
+@keyframes cloudFloat{
+  0%{transform:translateY(0) scale(1)}
+  100%{transform:translateY(-8px) scale(1.015)}
+}
+
+/* Моушн-дизайн каллиграфического «Действуй!» сверху вниз */
+.motion-act{
+  display:flex;flex-direction:column;align-items:center;margin:8px 0 26px;position:relative;
+}
+.motion-line{
+  width:1.5px;height:42px;
+  background:linear-gradient(180deg,transparent,#f9a8d4,#bae6fd);
+  animation:lineDrop 2.4s ease-in-out infinite;
+}
+@keyframes lineDrop{
+  0%{transform:scaleY(0);transform-origin:top;opacity:0}
+  50%{transform:scaleY(1);transform-origin:top;opacity:1}
+  100%{transform:scaleY(0);transform-origin:bottom;opacity:0}
+}
+.calligraphy-word{
+  font-family:'Great Vibes','Bad Script',cursive;
+  font-size:clamp(3.2rem,7vw,5.6rem);
+  font-weight:400;
+  line-height:1.05;
+  transform:rotate(-5deg);
+  background:linear-gradient(120deg,#ffffff 10%,#fbcfe8 48%,#bae6fd 90%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(249,168,212,.55));
+  animation:scriptReveal 3.2s ease-in-out infinite alternate;
+}
+@keyframes scriptReveal{
+  0%{letter-spacing:0.01em;transform:rotate(-5deg) translateY(0)}
+  100%{letter-spacing:0.05em;transform:rotate(-3deg) translateY(-5px)}
+}
+
+.desc{max-width:650px;margin:0 auto 34px;color:#d6c8e8;font-size:1.02rem}
+
+/* Общие стили секций */
+.sec{padding:72px 0}
+.head{text-align:center;max-width:740px;margin:0 auto 46px}
+.tag{font-size:.75rem;font-weight:700;color:#fde68a;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:12px}
+.head p{color:#c4b5d8}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 
-.wool{position:relative;border-radius:36px;padding:30px;display:flex;flex-direction:column;background:radial-gradient(circle at 25% 20%,rgba(245,208,254,.18),rgba(30,14,52,.78) 60%,rgba(8,4,16,.95));backdrop-filter:blur(20px);border:1.5px solid rgba(255,255,255,.22);box-shadow:0 24px 50px rgba(0,0,0,.85),0 0 30px rgba(232,121,249,.18),inset 0 0 26px rgba(255,255,255,.18);transition:.3s}
-.wool:hover{transform:translateY(-6px);box-shadow:0 30px 60px #000,0 0 45px rgba(240,171,252,.35),inset 0 0 32px rgba(255,255,255,.26)}
+/* Плашки под шерсть */
+.wool{
+  position:relative;border-radius:36px;padding:30px;display:flex;flex-direction:column;
+  background:radial-gradient(circle at 25% 20%,rgba(251,207,232,.2),rgba(30,14,52,.78) 60%,rgba(8,4,16,.95));
+  backdrop-filter:blur(22px);border:1.5px solid rgba(255,255,255,.22);
+  box-shadow:0 24px 50px rgba(0,0,0,.85),0 0 32px rgba(244,114,182,.2),inset 0 0 28px rgba(255,255,255,.18);
+  transition:.3s;
+}
+.wool:hover{transform:translateY(-6px);box-shadow:0 30px 60px #000,0 0 46px rgba(186,230,253,.35),inset 0 0 34px rgba(255,255,255,.26)}
+.wool h3,.note h3{font-size:1.1rem;margin-bottom:10px}
+.wool p,.note p{color:#d2c3e4;font-size:.92rem;margin-bottom:22px}
+.wool .btn{margin-top:auto;width:100%;text-align:center}
 
-.note{position:relative;border-radius:18px;padding:32px 26px 26px 48px;display:flex;flex-direction:column;background-color:#0e0b16;background-image:linear-gradient(90deg,transparent 34px,rgba(236,72,153,.4) 34px,rgba(236,72,153,.4) 36px,transparent 36px),repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(255,255,255,.08) 30px);border:1px solid rgba(255,255,255,.18);box-shadow:0 22px 45px rgba(0,0,0,.85);transition:.25s}
+/* Плашки под блокнот */
+.note{
+  position:relative;border-radius:18px;padding:32px 26px 26px 48px;display:flex;flex-direction:column;
+  background-color:#0e0b16;
+  background-image:
+    linear-gradient(90deg,transparent 34px,rgba(244,114,182,.42) 34px,rgba(244,114,182,.42) 36px,transparent 36px),
+    repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(255,255,255,.08) 30px);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 22px 45px rgba(0,0,0,.85);transition:.25s;
+}
 .note:hover{transform:rotate(-.8deg) translateY(-5px)}
 .clip{position:absolute;top:-12px;right:24px;font-size:1.5rem}
 
-.tag{font-size:.75rem;font-weight:700;color:#fde68a;margin-bottom:8px}
-.wool h3,.note h3{font-size:1.1rem;margin-bottom:10px}
-.wool p,.note p{color:#cbbad9;font-size:.92rem;margin-bottom:20px}
-.wool .btn{margin-top:auto;width:100%;text-align:center}
+/* Редакционный разворот журнала: 3 Творца Эпохи + Ч/Б кино-комиксные вырезки */
+.mag-spread{display:flex;flex-direction:column;gap:34px}
+.mag-article{
+  display:grid;grid-template-columns:290px 1fr;gap:32px;align-items:center;
+  padding:34px;border-radius:32px;
+  background:linear-gradient(145deg,rgba(22,12,40,.85),rgba(8,5,16,.95));
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 28px 60px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.18);
+  position:relative;
+}
+.mag-article:nth-child(even){grid-template-columns:1fr 290px}
+.mag-article:nth-child(even) .comic-cutout{order:2}
 
-.banner{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;border-color:rgba(253,230,138,.45)}
-.banner .btn{width:auto}
+/* Комиксная вырезка с ч/б кино-фильтром и растровыми точками */
+.comic-cutout{
+  position:relative;
+  background:#f8fafc;
+  padding:10px 10px 14px;
+  border:3px solid #ffffff;
+  box-shadow:8px 8px 0px #f472b6, 14px 14px 0px rgba(147,197,253,.45);
+  transform:rotate(-2.2deg);
+  transition:.3s ease;
+}
+.mag-article:nth-child(even) .comic-cutout{
+  transform:rotate(2.2deg);
+  box-shadow:-8px 8px 0px #93c5fd, -14px 14px 0px rgba(244,114,182,.45);
+}
+.comic-cutout:hover{transform:rotate(0deg) scale(1.03)}
 
-footer{margin-top:60px;padding:34px 0;border-top:1px solid rgba(255,255,255,.12);text-align:center;color:#9c89b3;font-size:.86rem}
-@media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="bg"></div>
-<div class="grain"></div>
-<div class="sky" id="sky"></div>
+.comic-photo-wrap{
+  position:relative;width:100%;height:260px;overflow:hidden;background:#111;
+  border:2px solid #090412;
+}
+.comic-photo-wrap img{
+  width:100%;height:100%;object-fit:cover;object-position:top center;
+  filter:grayscale(100%) contrast(138%) brightness(96%);
+  display:block;
+}
+/* Полутоновая кино-сетка поверх ч/б фото */
+.comic-photo-wrap::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(0,0,0,.32) 1px,transparent 0);
+  background-size:4px 4px;
+}
+.comic-caption{
+  margin-top:8px;font-family:'Unbounded',sans-serif;font-size:.68rem;
+  font-weight:900;color:#090412;text-transform:uppercase;letter-spacing:.04em;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.comic-sticker{
+  position:absolute;top:-14px;left:-12px;z-index:3;
+  background:#fde68a;color:#090412;border:2px solid #090412;
+  padding:4px 10px;font-family:'Unbounded',sans-serif;font-size:.65rem;font-weight:900;
+  transform:rotate(-6deg);box-shadow:3px 3px 0 #090412;
+}
 
-<div class="wrap">
-  <nav class="nav">
-    <div class="logo">✦ ТВОРЕЦ ЭПОХИ <span>// 26</span></div>
-    <a href="#tests" class="btn">Пройти скан</a>
-  </nav>
+.mag-body h3{font-size:1.45rem;margin-bottom:8px;color:#fff}
+.mag-role-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:#fbcfe8;margin-bottom:14px}
+.mag-desc{color:#d8c9ea;font-size:.95rem;margin-bottom:16px}
+.mag-history-box{
+  padding:16px 20px;border-radius:18px;
+  background:rgba(255,255,255,.05);border-left:3px solid #93c5fd;
+  margin-bottom:14px;font-size:.9rem;color:#e2e8f0;
+}
+.mag-quote{
+  font-family:'Bad Script',cursive;font-size:1.2rem;color:#fde68a;
+  padding-left:6px;
+}
 
-  <section class="hero">
-    <div class="badge">✦ Федеральный трек • Жить и создавать в России ✦</div>
-    <h1 class="mega">ТВОРЕЦ ЭПОХИ</h1>
-    <div class="slogan">Время не ждут. <span class="serif">Временем становятся</span> ✦</div>
-    <p class="desc">Федеральная платформа самоопределения для подростков и студентов. Без школьных оценок — только глубокая психология внутренней опоры и твоя реальная роль в созидании страны.</p>
-    <a href="#tests" class="btn">✦ Выбрать тест</a>
-  </section>
-
-  <section class="sec">
-    <div class="head">
-      <div class="tag">✦ ДНЕВНИК СОЗИДАТЕЛЯ ✦</div>
-      <h2>Три ступени <span class="serif">программы</span></h2>
-      <p>Заметки на полях твоего пути в программе «Жить и создавать в России»</p>
-    </div>
-    <div class="grid3">
-      <div class="note"><span class="clip">📎</span><div class="tag">ЗАПИСЬ 01 • ЖИТЬ</div><h3>Внутренняя опора</h3><p>Учимся слышать себя, управлять тревогой перед выбором и не ломаться под давлением чужих ожиданий.</p><span class="hand">«Сначала найди опору внутри...» ✦</span></div>
-      <div class="note"><span class="clip">📎</span><div class="tag">ЗАПИСЬ 02 • СОЗДАВАТЬ</div><h3>Сила действия</h3><p>Переводим энергию в реальную социальную практику: находим свою роль в команде и запускаем инициативы.</p><span class="hand">«...потом меняй мир вокруг» ✦</span></div>
-      <div class="note"><span class="clip">📎</span><div class="tag">ЗАПИСЬ 03 • В РОССИИ</div><h3>Масштаб страны</h3><p>Соединяем твой талант с возможностями родного региона, вуза и федеральных молодёжных сообществ.</p><span class="hand">«Твой код в истории страны» ✦</span></div>
-    </div>
-  </section>
-
-  <section id="tests" class="sec">
-    <div class="head">
-      <div class="tag">✦ ИНТЕРАКТИВНАЯ ДИАГНОСТИКА ✦</div>
-      <h2>Выбери свой <span class="serif">скан</span></h2>
-      <p>Переходи в Яндекс Форму и получи свой цифровой архетип без оценок</p>
-    </div>
-    <div class="grid3">
-      <div class="wool"><div class="tag">✦ Вариация 01 • Модуль «Жить»</div><h3>Психологический радар</h3><p>Как ты держишь удар в ситуации выбора, откуда черпаешь силу и что защищает от выгорания (5 вопросов).</p><a href="#" target="_blank" class="btn">Пройти в Яндекс Формах</a></div>
-      <div class="wool"><div class="tag">✦ Вариация 02 • Модуль «Создавать»</div><h3>Социальный вектор</h3><p>Какая роль в команде раскрывает твой потенциал и через какие проекты ты меняешь среду (5 вопросов).</p><a href="#" target="_blank" class="btn">Пройти в Яндекс Формах</a></div>
-      <div class="wool"><div class="tag">✦ Вариация 03 • Модуль «В России»</div><h3>Навигатор масштаба</h3><p>Где твоя точка максимального влияния: локальные проекты в городе, вуз или федеральная повестка (5 вопросов).</p><a href="#" target="_blank" class="btn">Пройти в Яндекс Формах</a></div>
-    </div>
-    <div class="wool banner">
-      <div><div class="tag">✦ КОМПЛЕКСНЫЙ РЕЖИМ • 3 В 1</div><h3>Полный скан «Творца Эпохи» (15 вопросов)</h3><p style="margin-bottom:0">Объединяет психологию, социальную роль и масштаб в единый паспорт личности.</p></div>
-      <a href="#" target="_blank" class="btn">Запустить полный скан</a>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="head">
-      <div class="tag">✦ СИСТЕМА КООРДИНАТ ✦</div>
-      <h2>4 архетипа <span class="serif">Творца Эпохи</span></h2>
-      <p>Каждый участник получает профиль действия вместо скучных баллов</p>
-    </div>
-    <div class="grid2">
-      <div class="wool"><div class="tag">✦ АРХЕТИП 01</div><h3>ЗОДЧИЙ БУДУЩЕГО</h3><p style="margin-bottom:0">Стратег и методолог. Превращает хаос идей в чёткую систему и строит социальные проекты на годы вперёд.</p></div>
-      <div class="note"><span class="clip">✦</span><div class="tag">АРХЕТИП 02</div><h3>СЕРДЦЕ ПОКОЛЕНИЯ</h3><p style="margin-bottom:0">Лидер сообществ и наставник. Объединяет людей вокруг общих смыслов и создаёт атмосферу доверия.</p></div>
-      <div class="note"><span class="clip">✦</span><div class="tag">АРХЕТИП 03</div><h3>АВАНГАРД ЭПОХИ</h3><p style="margin-bottom:0">Визионер и медиа-творец. Задаёт новый культурный код и говорит с поколением на его языке.</p></div>
+footer{
+  margin-top:70px;padding:42px 0;border-top:1px solid rgba(255,255,255,.14);
+  text-align:center;color:#cbbad9;font-size:.92rem;
+}
+.thanks{font-family:'Bad Script',cursive;font-size:1.6rem;color:#fde68a;margin-top:10px;text-shadow:0 0 16px rgba(244,114,182,.5)}
