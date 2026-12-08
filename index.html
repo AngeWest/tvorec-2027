@@ -4,227 +4,82 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ТВОРЕЦ ЭПОХИ // 26 — Цифровой журнал самоопределения</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@1,500&family=Great+Vibes&family=Inter:wght@400;600&family=Unbounded:wght@400;700;900&display=swap&subset=cyrillic" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&family=Bad+Script&family=Cormorant+Garamond:ital,wght@1,500&family=Great+Vibes&family=Inter:wght@400;600&family=Unbounded:wght@400;700;900&display=swap&subset=cyrillic" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #030206;
-      color: #f8f5ff;
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
+    body { font-family: 'Inter', sans-serif; background: #030206; color: #f8f5ff; overflow-x: hidden; line-height: 1.6; }
     h1, h2, h3, .logo { font-family: 'Unbounded', sans-serif; }
-    .serif { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3em; }
-    .hand  { font-family: 'Bad Script', cursive; font-size: 1.15rem; color: #fde68a; }
-    .wrap  { width: min(1140px, 92%); margin: 0 auto; position: relative; z-index: 5; }
+    .cloud-mega, .puff, .head h2 { font-family: 'Nunito', 'Unbounded', sans-serif; font-weight: 900; }
+    .hand { font-family: 'Bad Script', cursive; font-size: 1.15rem; color: #fde68a; }
+    .wrap { width: min(1140px, 92%); margin: 0 auto; position: relative; z-index: 5; }
 
-    .bg {
-      position: fixed; inset: 0; z-index: 0;
-      background: linear-gradient(-45deg, #020105, #190830, #061124, #2b0a29, #030206);
-      background-size: 400% 400%;
-      animation: grad 11s ease infinite;
-    }
-    @keyframes grad {
-      0%, 100% { background-position: 0% 50%; }
-      50%      { background-position: 100% 50%; }
-    }
+    .bg { position: fixed; inset: 0; z-index: 0; background: linear-gradient(-45deg, #020105, #190830, #061124, #2b0a29, #030206); background-size: 400% 400%; animation: grad 11s ease infinite; }
+    @keyframes grad { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    .grain { position: fixed; inset: -10%; width: 120%; height: 120%; z-index: 2; pointer-events: none; opacity: .55; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+    #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
 
-    .grain {
-      position: fixed; inset: -10%; width: 120%; height: 120%; z-index: 2;
-      pointer-events: none; opacity: .55; mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-    }
-
-    #snowCanvas {
-      position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: 3; pointer-events: none;
-    }
-
-    .nav {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 15px 28px; margin-top: 18px; border-radius: 999px;
-      background: rgba(12, 8, 24, .8);
-      -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, .18);
-    }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 28px; margin-top: 18px; border-radius: 999px; background: rgba(12, 8, 24, .8); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, .18); }
     .logo { font-size: .95rem; font-weight: 900; }
     .logo span { color: #f9a8d4; }
-
-    .btn {
-      display: inline-block; padding: 15px 30px; border-radius: 999px;
-      font-family: 'Unbounded', sans-serif; font-size: .78rem; font-weight: 700;
-      text-decoration: none; color: #090412;
-      background: linear-gradient(120deg, #fbcfe8 0%, #e0f2fe 50%, #fde68a 100%);
-      box-shadow: 0 10px 28px rgba(244, 114, 182, .42), inset 0 2px 6px #fff;
-      transition: .25s;
-    }
+    .btn { display: inline-block; padding: 15px 30px; border-radius: 999px; font-family: 'Unbounded', sans-serif; font-size: .78rem; font-weight: 700; text-decoration: none; color: #090412; background: linear-gradient(120deg, #fbcfe8 0%, #e0f2fe 50%, #fde68a 100%); box-shadow: 0 10px 28px rgba(244, 114, 182, .42), inset 0 2px 6px #fff; transition: .25s; }
     .btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 36px rgba(147, 197, 253, .55); }
 
-    .hero {
-      min-height: 90vh; display: flex; flex-direction: column;
-      justify-content: center; align-items: center; text-align: center;
-      padding: 44px 0 60px;
-    }
-    .badge {
-      display: inline-block; padding: 8px 20px; border-radius: 999px;
-      font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
-      color: #fbcfe8; background: rgba(255, 255, 255, .06);
-      border: 1px solid rgba(249, 168, 212, .38); margin-bottom: 20px;
-    }
-    .cloud-mega {
-      font-size: clamp(3.4rem, 10.5vw, 8.8rem); font-weight: 900; line-height: .93;
-      text-transform: uppercase; letter-spacing: -.03em; margin-bottom: 10px;
-      background:
-        radial-gradient(circle at 20% 30%, #fff 0%, #fbcfe8 28%, transparent 55%),
-        radial-gradient(circle at 75% 25%, #bae6fd 0%, #93c5fd 35%, transparent 60%),
-        radial-gradient(circle at 50% 80%, #f9a8d4 0%, #e0f2fe 45%, #fbcfe8 100%);
-      background-color: #fbcfe8;
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: url(#cloudPuff) drop-shadow(0 0 28px rgba(249, 168, 212, .55)) drop-shadow(0 14px 35px rgba(147, 197, 253, .45));
-      animation: cloudFloat 6s ease-in-out infinite alternate;
-    }
-    @keyframes cloudFloat {
-      from { transform: translateY(0) scale(1); }
-      to   { transform: translateY(-8px) scale(1.015); }
-    }
+    .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 44px 0 60px; }
+    .badge { display: inline-block; padding: 8px 20px; border-radius: 999px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: #fbcfe8; background: rgba(255, 255, 255, .06); border: 1px solid rgba(249, 168, 212, .38); margin-bottom: 20px; }
+
+    .cloud-mega { font-size: clamp(3.4rem, 11vw, 9rem); line-height: 1; text-transform: uppercase; letter-spacing: .02em; margin: 10px 0;
+      color: #fff; -webkit-text-stroke: 12px #fff; paint-order: stroke fill;
+      filter: url(#cloudPuff) drop-shadow(0 8px 0 rgba(147, 197, 253, .65)) drop-shadow(0 0 30px rgba(249, 168, 212, .7)) drop-shadow(0 16px 30px rgba(147, 197, 253, .4));
+      animation: cloudFloat 6s ease-in-out infinite alternate; }
+    @keyframes cloudFloat { from { transform: translateY(0) scale(1); } to { transform: translateY(-8px) scale(1.015); } }
 
     .motion-act { display: flex; flex-direction: column; align-items: center; margin: 8px 0 26px; }
-    .motion-line {
-      width: 1.5px; height: 44px;
-      background: linear-gradient(180deg, transparent, #f9a8d4, #bae6fd);
-      animation: lineDrop 2.4s ease-in-out infinite;
-    }
-    @keyframes lineDrop {
-      0%   { transform: scaleY(0); transform-origin: top;    opacity: 0; }
-      50%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
-      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
-    }
+    .motion-line { width: 1.5px; height: 44px; background: linear-gradient(180deg, transparent, #f9a8d4, #bae6fd); animation: lineDrop 2.4s ease-in-out infinite; }
+    @keyframes lineDrop { 0% { transform: scaleY(0); transform-origin: top; opacity: 0; } 50% { transform: scaleY(1); transform-origin: top; opacity: 1; } 100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; } }
+    .calligraphy-word { font-family: 'Great Vibes', 'Bad Script', cursive; font-size: clamp(3.3rem, 7.2vw, 5.8rem); line-height: 1.05; transform: rotate(-5deg); background: linear-gradient(120deg, #fff 10%, #fbcfe8 48%, #bae6fd 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 6px 24px rgba(249, 168, 212, .55)); animation: scriptReveal 3.2s ease-in-out infinite alternate; }
+    @keyframes scriptReveal { from { letter-spacing: .01em; transform: rotate(-5deg) translateY(0); } to { letter-spacing: .05em; transform: rotate(-3deg) translateY(-5px); } }
+    .desc { max-width: 650px; margin: 0 auto 34px; color: #d6c8e8; font-size: 1.1rem; }
 
-    .calligraphy-word {
-      font-family: 'Great Vibes', 'Bad Script', cursive;
-      font-size: clamp(3.3rem, 7.2vw, 5.8rem); line-height: 1.05;
-      transform: rotate(-5deg);
-      background: linear-gradient(120deg, #fff 10%, #fbcfe8 48%, #bae6fd 90%);
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 24px rgba(249, 168, 212, .55));
-      animation: scriptReveal 3.2s ease-in-out infinite alternate;
-    }
-    @keyframes scriptReveal {
-      from { letter-spacing: .01em; transform: rotate(-5deg) translateY(0); }
-      to   { letter-spacing: .05em; transform: rotate(-3deg) translateY(-5px); }
-    }
-
-    .desc { max-width: 650px; margin: 0 auto 34px; color: #d6c8e8; font-size: 1.02rem; }
-
-    .sec  { padding: 68px 0; }
+    .sec { padding: 68px 0; }
     .head { text-align: center; max-width: 740px; margin: 0 auto 44px; }
-    .tag  { font-size: .75rem; font-weight: 700; color: #fde68a; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
-    .head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-bottom: 12px; }
-    .head p  { color: #c4b5d8; }
+    .tag { font-size: .75rem; font-weight: 700; color: #fde68a; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+    .head h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 12px; color: #fff; letter-spacing: .02em; -webkit-text-stroke: 5px #fff; paint-order: stroke fill; filter: url(#cloudSoft) drop-shadow(0 4px 0 rgba(147, 197, 253, .55)) drop-shadow(0 0 16px rgba(249, 168, 212, .55)); }
+    .head p { color: #c4b5d8; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
-    .wool {
-      position: relative; border-radius: 36px; padding: 30px;
-      display: flex; flex-direction: column;
-      background: radial-gradient(circle at 25% 20%, rgba(251, 207, 232, .2), rgba(30, 14, 52, .78) 60%, rgba(8, 4, 16, .95));
-      -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
-      border: 1.5px solid rgba(255, 255, 255, .22);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, .85), 0 0 32px rgba(244, 114, 182, .2), inset 0 0 28px rgba(255, 255, 255, .18);
-      transition: .3s;
-    }
-    .wool:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 30px 60px #000, 0 0 46px rgba(186, 230, 253, .35), inset 0 0 34px rgba(255, 255, 255, .26);
-    }
+    .wool { position: relative; border-radius: 36px; padding: 30px; display: flex; flex-direction: column; background: radial-gradient(circle at 25% 20%, rgba(251, 207, 232, .2), rgba(30, 14, 52, .78) 60%, rgba(8, 4, 16, .95)); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); border: 1.5px solid rgba(255, 255, 255, .22); box-shadow: 0 24px 50px rgba(0, 0, 0, .85), 0 0 32px rgba(244, 114, 182, .2), inset 0 0 28px rgba(255, 255, 255, .18); transition: .3s; }
+    .wool:hover { transform: translateY(-6px); box-shadow: 0 30px 60px #000, 0 0 46px rgba(186, 230, 253, .35), inset 0 0 34px rgba(255, 255, 255, .26); }
     .wool h3, .note h3 { font-size: 1.1rem; margin-bottom: 10px; }
-    .wool p, .note p   { color: #d2c3e4; font-size: .92rem; margin-bottom: 22px; }
+    .wool p, .note p { color: #d2c3e4; font-size: .92rem; margin-bottom: 22px; }
     .wool .btn { margin-top: auto; width: 100%; text-align: center; }
 
-    .note {
-      position: relative; border-radius: 18px; padding: 32px 26px 26px 48px;
-      display: flex; flex-direction: column;
-      background-color: #0e0b16;
-      background-image:
-        linear-gradient(90deg, transparent 34px, rgba(244, 114, 182, .42) 34px, rgba(244, 114, 182, .42) 36px, transparent 36px),
-        repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(255, 255, 255, .08) 30px);
-      border: 1px solid rgba(255, 255, 255, .18);
-      box-shadow: 0 22px 45px rgba(0, 0, 0, .85);
-      transition: .25s;
-    }
+    .note { position: relative; border-radius: 18px; padding: 32px 26px 26px 48px; display: flex; flex-direction: column; background-color: #0e0b16; background-image: linear-gradient(90deg, transparent 34px, rgba(244, 114, 182, .42) 34px, rgba(244, 114, 182, .42) 36px, transparent 36px), repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(255, 255, 255, .08) 30px); border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 22px 45px rgba(0, 0, 0, .85); transition: .25s; }
     .note:hover { transform: rotate(-.8deg) translateY(-5px); }
     .clip { position: absolute; top: -12px; right: 24px; font-size: 1.5rem; }
 
     .mag-spread { display: flex; flex-direction: column; gap: 34px; }
-    .mag-article {
-      display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center;
-      padding: 34px; border-radius: 32px;
-      background: linear-gradient(145deg, rgba(22, 12, 40, .85), rgba(8, 5, 16, .95));
-      border: 1px solid rgba(255, 255, 255, .18);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .18);
-    }
+    .mag-article { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center; padding: 34px; border-radius: 32px; background: linear-gradient(145deg, rgba(22, 12, 40, .85), rgba(8, 5, 16, .95)); border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 28px 60px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .18); }
     .mag-article:nth-child(even) { grid-template-columns: 1fr 280px; }
     .mag-article:nth-child(even) .comic-cutout { order: 2; }
-
-    .comic-cutout {
-      position: relative; background: #f8fafc; padding: 10px 10px 14px;
-      border: 3px solid #fff;
-      box-shadow: 8px 8px 0 #f472b6, 14px 14px 0 rgba(147, 197, 253, .45);
-      transform: rotate(-2.2deg); transition: .3s;
-    }
-    .mag-article:nth-child(even) .comic-cutout {
-      transform: rotate(2.2deg);
-      box-shadow: -8px 8px 0 #93c5fd, -14px 14px 0 rgba(244, 114, 182, .45);
-    }
-    .comic-cutout:hover,
-    .mag-article:nth-child(even) .comic-cutout:hover { transform: rotate(0) scale(1.03); }
-
+    .comic-cutout { position: relative; background: #f8fafc; padding: 10px 10px 14px; border: 3px solid #fff; box-shadow: 8px 8px 0 #f472b6, 14px 14px 0 rgba(147, 197, 253, .45); transform: rotate(-2.2deg); transition: .3s; }
+    .mag-article:nth-child(even) .comic-cutout { transform: rotate(2.2deg); box-shadow: -8px 8px 0 #93c5fd, -14px 14px 0 rgba(244, 114, 182, .45); }
+    .comic-cutout:hover, .mag-article:nth-child(even) .comic-cutout:hover { transform: rotate(0) scale(1.03); }
     .comic-photo-wrap { position: relative; width: 100%; height: 255px; overflow: hidden; background: #111; border: 2px solid #090412; }
-    .comic-photo-wrap img {
-      display: block; width: 100%; height: 100%;
-      object-fit: cover; object-position: top center;
-      filter: grayscale(100%) contrast(138%) brightness(96%);
-    }
-    .comic-photo-wrap::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(0, 0, 0, .32) 1px, transparent 0);
-      background-size: 4px 4px;
-    }
-    .comic-caption {
-      margin-top: 8px; font-family: 'Unbounded', sans-serif; font-size: .68rem;
-      font-weight: 900; color: #090412; text-transform: uppercase;
-      display: flex; justify-content: space-between;
-    }
-    .comic-sticker {
-      position: absolute; top: -14px; left: -12px; z-index: 3;
-      background: #fde68a; color: #090412; border: 2px solid #090412;
-      padding: 4px 10px; font-family: 'Unbounded', sans-serif;
-      font-size: .65rem; font-weight: 900;
-      transform: rotate(-6deg); box-shadow: 3px 3px 0 #090412;
-    }
-    .mag-body h3 { font-size: 1.4rem; margin-bottom: 6px; color: #fff; }
+    .comic-photo-wrap svg { display: block; width: 100%; height: 100%; }
+    .comic-photo-wrap::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(0, 0, 0, .22) 1px, transparent 0); background-size: 4px 4px; }
+    .comic-caption { margin-top: 8px; font-family: 'Unbounded', sans-serif; font-size: .68rem; font-weight: 900; color: #090412; text-transform: uppercase; display: flex; justify-content: space-between; }
+    .comic-sticker { position: absolute; top: -14px; left: -12px; z-index: 3; background: #fde68a; color: #090412; border: 2px solid #090412; padding: 4px 10px; font-family: 'Unbounded', sans-serif; font-size: .65rem; font-weight: 900; transform: rotate(-6deg); box-shadow: 3px 3px 0 #090412; }
+    .mag-body h3 { font-size: 1.8rem; margin-bottom: 6px; color: #fff; -webkit-text-stroke: 4px #fff; paint-order: stroke fill; filter: url(#cloudSoft) drop-shadow(0 3px 0 rgba(147, 197, 253, .55)) drop-shadow(0 0 12px rgba(249, 168, 212, .5)); }
     .mag-role-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: #fbcfe8; margin-bottom: 12px; }
     .mag-desc { color: #d8c9ea; font-size: .94rem; margin-bottom: 14px; }
-    .mag-history-box {
-      padding: 15px 18px; border-radius: 16px; background: rgba(255, 255, 255, .05);
-      border-left: 3px solid #93c5fd; margin-bottom: 12px; font-size: .89rem; color: #e2e8f0;
-    }
+    .mag-history-box { padding: 15px 18px; border-radius: 16px; background: rgba(255, 255, 255, .05); border-left: 3px solid #93c5fd; margin-bottom: 12px; font-size: .89rem; color: #e2e8f0; }
     .mag-quote { font-family: 'Bad Script', cursive; font-size: 1.18rem; color: #fde68a; }
 
-    footer {
-      margin-top: 70px; padding: 42px 0;
-      border-top: 1px solid rgba(255, 255, 255, .14);
-      text-align: center; color: #cbbad9; font-size: .92rem;
-    }
+    footer { margin-top: 70px; padding: 42px 0; border-top: 1px solid rgba(255, 255, 255, .14); text-align: center; color: #cbbad9; font-size: .92rem; }
     .thanks { font-family: 'Bad Script', cursive; font-size: 1.6rem; color: #fde68a; margin-top: 10px; text-shadow: 0 0 16px rgba(244, 114, 182, .5); }
 
     @media (max-width: 880px) {
@@ -232,20 +87,24 @@
       .mag-article:nth-child(even) .comic-cutout { order: 0; }
       .comic-cutout { max-width: 290px; margin: 0 auto; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
     }
   </style>
 </head>
-
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <filter id="cloudPuff" x="-15%" y="-15%" width="130%" height="130%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="8" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      <filter id="cloudPuff" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
+        <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/>
+        <feGaussianBlur in="g" stdDeviation="1.2"/>
+      </filter>
+      <filter id="cloudSoft" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="b"/>
+        <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="g"/>
+        <feGaussianBlur in="g" stdDeviation=".6"/>
       </filter>
     </defs>
   </svg>
@@ -324,14 +183,29 @@
         <p>Три образа творцов — найди среди них себя.</p>
       </div>
       <div class="mag-spread">
+
         <article class="mag-article">
           <figure class="comic-cutout">
             <span class="comic-sticker">№ 1</span>
-            <div class="comic-photo-wrap"><img src="photos/1.jpg" alt="Художник слова" loading="lazy" width="280" height="255"></div>
+            <div class="comic-photo-wrap">
+              <svg viewBox="0 0 280 255" role="img" aria-label="Художник слова" preserveAspectRatio="xMidYMid slice">
+                <defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1a6b"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
+                <rect width="280" height="255" fill="url(#a1)"/>
+                <g fill="#fff" opacity=".85"><circle cx="30" cy="30" r="2"/><circle cx="90" cy="18" r="1.5"/><circle cx="200" cy="28" r="2"/><circle cx="250" cy="60" r="1.5"/><circle cx="60" cy="70" r="1.2"/><circle cx="160" cy="50" r="1.5"/></g>
+                <circle cx="225" cy="55" r="24" fill="#fde68a"/>
+                <g fill="#fff" opacity=".95"><circle cx="30" cy="120" r="16"/><circle cx="48" cy="112" r="20"/><circle cx="70" cy="120" r="16"/><rect x="30" y="118" width="40" height="14" rx="7"/></g>
+                <g fill="#fff" opacity=".95"><circle cx="190" cy="110" r="13"/><circle cx="204" cy="104" r="16"/><circle cx="222" cy="110" r="13"/><rect x="190" y="108" width="32" height="11" rx="6"/></g>
+                <path d="M40 190 Q140 160 140 200 Q140 160 240 190 L240 225 Q140 195 140 232 Q140 195 40 225 Z" fill="#fff7ed" stroke="#fbcfe8" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M140 200 V232" stroke="#f9a8d4" stroke-width="3"/>
+                <path d="M55 195 Q95 183 125 200M55 205 Q95 193 125 210M155 200 Q185 183 225 195M155 210 Q185 193 225 205" stroke="#c4b5d8" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <g transform="rotate(35 140 120)"><path d="M140 40 C175 70 170 140 140 175 C110 140 105 70 140 40Z" fill="#fde68a" stroke="#fff" stroke-width="3"/><path d="M140 45 V190" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/></g>
+                <g font-family="Great Vibes, cursive" fill="#fff" font-size="26"><text x="46" y="170" transform="rotate(-12 46 170)">А</text><text x="205" y="165" transform="rotate(10 205 165)">Я</text><text x="95" y="135" font-size="20">Ж</text><text x="195" y="105" font-size="18">Ы</text></g>
+              </svg>
+            </div>
             <figcaption class="comic-caption"><span>Художник слова</span><span>26</span></figcaption>
           </figure>
           <div class="mag-body">
-            <h3>Художник слова</h3>
+            <h3 class="puff">Художник слова</h3>
             <div class="mag-role-sub">Автор и рассказчик</div>
             <p class="mag-desc">Создаёт смыслы, которые остаются с людьми надолго.</p>
             <div class="mag-history-box">Начинал с дневника и школьной стенгазеты, а пришёл к собственным проектам.</div>
@@ -339,14 +213,32 @@
             <a href="https://forms.yandex.ru/u/6b173a152c4f89be374bb1b8/" class="btn" data-form="t1" target="_blank" rel="noopener" style="margin-top:16px">Я готов!</a>
           </div>
         </article>
+
         <article class="mag-article">
           <figure class="comic-cutout">
             <span class="comic-sticker">№ 2</span>
-            <div class="comic-photo-wrap"><img src="photos/2.jpg" alt="Инженер будущего" loading="lazy" width="280" height="255"></div>
+            <div class="comic-photo-wrap">
+              <svg viewBox="0 0 280 255" role="img" aria-label="Инженер будущего" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="a2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#061124"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+                  <radialGradient id="g2"><stop offset="0" stop-color="#fde68a" stop-opacity=".9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="280" height="255" fill="url(#a2)"/>
+                <g fill="#fff" opacity=".85"><circle cx="25" cy="25" r="1.5"/><circle cx="250" cy="30" r="2"/><circle cx="240" cy="200" r="1.5"/><circle cx="30" cy="215" r="2"/></g>
+                <g stroke="#93c5fd" stroke-width="2" fill="none" opacity=".6"><path d="M0 60H70L90 80H140M280 190H210L190 170M0 200H50"/><circle cx="140" cy="80" r="4"/><circle cx="50" cy="200" r="4"/></g>
+                <circle cx="140" cy="95" r="70" fill="url(#g2)"/>
+                <path d="M140 45 C175 45 190 75 175 100 C168 112 163 118 163 130 H117 C117 118 112 112 105 100 C90 75 105 45 140 45Z" fill="#fde68a" stroke="#fff" stroke-width="3"/>
+                <rect x="119" y="134" width="42" height="8" rx="4" fill="#cbd5e1"/><rect x="124" y="146" width="32" height="8" rx="4" fill="#94a3b8"/>
+                <path d="M130 120 V95 L140 105 L150 95 V120" stroke="#f472b6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <polygon points="100,172 100,178 90,182 89,187 94,196 90,201 80,199 76,202 75,212 69,214 62,206 58,206 51,214 45,212 44,202 40,199 30,201 26,196 31,187 30,182 20,178 20,172 30,168 31,163 26,154 30,149 40,151 44,148 45,138 51,136 58,144 62,144 69,136 75,138 76,148 80,151 90,149 94,154 89,163 90,168" fill="#f9a8d4"/><circle cx="60" cy="175" r="14" fill="#1a0b2e"/>
+                <polygon points="249,179 248,185 239,187 236,191 238,200 234,203 226,199 221,201 217,209 211,209 207,200 203,199 195,202 190,198 193,190 191,186 182,183 181,177 189,172 190,167 185,160 188,155 197,156 200,153 201,144 207,142 213,149 218,149 225,142 230,145 231,154 234,157 243,156 246,161 241,169 241,173" fill="#bae6fd"/><circle cx="215" cy="175" r="12" fill="#1a0b2e"/>
+                <polygon points="172,216 172,220 166,223 165,226 167,232 164,235 158,233 155,234 152,240 148,240 145,234 142,233 136,235 133,232 135,226 134,223 128,220 128,216 134,213 135,210 133,204 136,201 142,203 145,202 148,196 152,196 155,202 158,203 164,201 167,204 165,210 166,213" fill="#fde68a"/><circle cx="150" cy="218" r="8" fill="#1a0b2e"/>
+              </svg>
+            </div>
             <figcaption class="comic-caption"><span>Инженер будущего</span><span>26</span></figcaption>
           </figure>
           <div class="mag-body">
-            <h3>Инженер будущего</h3>
+            <h3 class="puff">Инженер будущего</h3>
             <div class="mag-role-sub">Технолог и изобретатель</div>
             <p class="mag-desc">Превращает идеи в работающие вещи и сервисы.</p>
             <div class="mag-history-box">Первые проекты — робот из конструктора и школьный сайт.</div>
@@ -354,14 +246,30 @@
             <a href="https://forms.yandex.ru/u/6b17435baeb3522b78d0acb0/" class="btn" data-form="t2" target="_blank" rel="noopener" style="margin-top:16px">Погнали!</a>
           </div>
         </article>
+
         <article class="mag-article">
           <figure class="comic-cutout">
             <span class="comic-sticker">№ 3</span>
-            <div class="comic-photo-wrap"><img src="photos/3.jpg" alt="Лидер перемен" loading="lazy" width="280" height="255"></div>
+            <div class="comic-photo-wrap">
+              <svg viewBox="0 0 280 255" role="img" aria-label="Лидер перемен" preserveAspectRatio="xMidYMid slice">
+                <defs><linearGradient id="a3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".6" stop-color="#f472b6"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs>
+                <rect width="280" height="255" fill="url(#a3)"/>
+                <circle cx="140" cy="115" r="46" fill="#fff7ed" opacity=".9"/>
+                <g fill="#fff" opacity=".95" transform="translate(20 100) scale(1.1)"><circle cx="0" cy="0" r="16"/><circle cx="18" cy="-8" r="20"/><circle cx="40" cy="0" r="16"/><rect x="0" y="-2" width="40" height="14" rx="7"/></g>
+                <g fill="#fff" opacity=".95" transform="translate(200 85)"><circle cx="0" cy="0" r="16"/><circle cx="18" cy="-8" r="20"/><circle cx="40" cy="0" r="16"/><rect x="0" y="-2" width="40" height="14" rx="7"/></g>
+                <g fill="#fff" opacity=".85" transform="translate(110 150) scale(.9)"><circle cx="0" cy="0" r="16"/><circle cx="18" cy="-8" r="20"/><circle cx="40" cy="0" r="16"/><rect x="0" y="-2" width="40" height="14" rx="7"/></g>
+                <path d="M0 255V200L70 140L120 190L170 110L230 185L280 150V255Z" fill="#3b1a6b"/>
+                <path d="M170 110L150 140L165 135L175 150L190 135L205 150Z" fill="#fff"/>
+                <path d="M0 255V225L60 190L110 225L170 180L240 225L280 205V255Z" fill="#1e0e34"/>
+                <line x1="170" y1="110" x2="170" y2="50" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+                <path d="M170 52L225 66L170 82Z" fill="#fde68a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                <g fill="#fff" opacity=".85"><circle cx="40" cy="40" r="2"/><circle cx="240" cy="30" r="2"/><circle cx="70" cy="70" r="1.5"/></g>
+              </svg>
+            </div>
             <figcaption class="comic-caption"><span>Лидер перемен</span><span>26</span></figcaption>
           </figure>
           <div class="mag-body">
-            <h3>Лидер перемен</h3>
+            <h3 class="puff">Лидер перемен</h3>
             <div class="mag-role-sub">Организатор и наставник</div>
             <p class="mag-desc">Собирает людей вокруг общей цели и ведёт команду.</p>
             <div class="mag-history-box">Путь начался со школьного совета и первого волонтёрского проекта.</div>
@@ -369,6 +277,7 @@
             <a href="https://forms.yandex.ru/u/6b1747109029028e5e941145/" class="btn" data-form="t3" target="_blank" rel="noopener" style="margin-top:16px">Вперёд!</a>
           </div>
         </article>
+
       </div>
     </section>
 
@@ -394,7 +303,6 @@
       const canvas = document.getElementById('snowCanvas');
       const ctx = canvas.getContext('2d');
       if (!ctx || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
       let w, h, flakes = [];
       const resize = () => {
         w = canvas.width = innerWidth;
@@ -406,18 +314,13 @@
       };
       addEventListener('resize', resize);
       resize();
-
       const draw = () => {
         ctx.clearRect(0, 0, w, h);
         ctx.fillStyle = 'rgba(255,255,255,.8)';
         for (const f of flakes) {
-          f.d += .01;
-          f.y += f.s;
-          f.x += Math.sin(f.d) * .4;
+          f.d += .01; f.y += f.s; f.x += Math.sin(f.d) * .4;
           if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
         }
         requestAnimationFrame(draw);
       };
