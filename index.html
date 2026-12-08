@@ -16,7 +16,6 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
 .hand{font-family:'Bad Script',cursive;font-size:1.15rem;color:#fde68a}
 .wrap{width:min(1160px,92%);margin:0 auto;position:relative;z-index:5}
 
-/* Переливающийся чёрно-лилово-лазурный фон */
 .bg{
   position:fixed;inset:0;z-index:0;
   background:linear-gradient(-45deg,#020105,#190830,#061124,#2b0a29,#030206);
@@ -25,7 +24,6 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
 }
 @keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
-/* Очень сильная плёночная зернистость */
 .grain{
   position:fixed;inset:-10%;width:120%;height:120%;z-index:2;pointer-events:none;
   opacity:.52;mix-blend-mode:overlay;
@@ -34,7 +32,6 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
 
 #snowCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 
-/* Навигация */
 .nav{
   display:flex;justify-content:space-between;align-items:center;
   padding:15px 28px;margin-top:18px;border-radius:999px;
@@ -54,7 +51,6 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
 }
 .btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 36px rgba(147,197,253,.55)}
 
-/* Титульный экран с гигантским облачным заголовком и моушн-каллиграфией */
 .hero{
   min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
   text-align:center;padding:48px 0 60px;position:relative;
@@ -66,7 +62,6 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
   margin-bottom:20px;
 }
 
-/* Гигантский заголовок с фактурой мягких розово-голубых облаков */
 .cloud-mega{
   font-size:clamp(3.3rem,10.2vw,8.6rem);
   font-weight:900;
@@ -81,7 +76,7 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
   background-color:#fbcfe8;
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
-  filter:url(#cloudPuff) drop-shadow(0 0 28px rgba(249,168,212,.55)) drop-shadow(0 14px 35px rgba(147,197,253,.45));
+  filter:drop-shadow(0 0 28px rgba(249,168,212,.55)) drop-shadow(0 14px 35px rgba(147,197,253,.45));
   animation:cloudFloat 6s ease-in-out infinite alternate;
 }
 @keyframes cloudFloat{
@@ -89,10 +84,7 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
   100%{transform:translateY(-8px) scale(1.015)}
 }
 
-/* Моушн-дизайн каллиграфического «Действуй!» сверху вниз */
-.motion-act{
-  display:flex;flex-direction:column;align-items:center;margin:8px 0 26px;position:relative;
-}
+.motion-act{display:flex;flex-direction:column;align-items:center;margin:8px 0 26px;position:relative}
 .motion-line{
   width:1.5px;height:42px;
   background:linear-gradient(180deg,transparent,#f9a8d4,#bae6fd);
@@ -106,12 +98,9 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
 .calligraphy-word{
   font-family:'Great Vibes','Bad Script',cursive;
   font-size:clamp(3.2rem,7vw,5.6rem);
-  font-weight:400;
-  line-height:1.05;
-  transform:rotate(-5deg);
+  font-weight:400;line-height:1.05;transform:rotate(-5deg);
   background:linear-gradient(120deg,#ffffff 10%,#fbcfe8 48%,#bae6fd 90%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 6px 24px rgba(249,168,212,.55));
   animation:scriptReveal 3.2s ease-in-out infinite alternate;
 }
@@ -122,7 +111,6 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
 
 .desc{max-width:650px;margin:0 auto 34px;color:#d6c8e8;font-size:1.02rem}
 
-/* Общие стили секций */
 .sec{padding:72px 0}
 .head{text-align:center;max-width:740px;margin:0 auto 46px}
 .tag{font-size:.75rem;font-weight:700;color:#fde68a;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
@@ -130,7 +118,6 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
 .head p{color:#c4b5d8}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 
-/* Плашки под шерсть */
 .wool{
   position:relative;border-radius:36px;padding:30px;display:flex;flex-direction:column;
   background:radial-gradient(circle at 25% 20%,rgba(251,207,232,.2),rgba(30,14,52,.78) 60%,rgba(8,4,16,.95));
@@ -143,7 +130,6 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
 .wool p,.note p{color:#d2c3e4;font-size:.92rem;margin-bottom:22px}
 .wool .btn{margin-top:auto;width:100%;text-align:center}
 
-/* Плашки под блокнот */
 .note{
   position:relative;border-radius:18px;padding:32px 26px 26px 48px;display:flex;flex-direction:column;
   background-color:#0e0b16;
@@ -156,7 +142,6 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
 .note:hover{transform:rotate(-.8deg) translateY(-5px)}
 .clip{position:absolute;top:-12px;right:24px;font-size:1.5rem}
 
-/* Редакционный разворот журнала: 3 Творца Эпохи + Ч/Б кино-комиксные вырезки */
 .mag-spread{display:flex;flex-direction:column;gap:34px}
 .mag-article{
   display:grid;grid-template-columns:290px 1fr;gap:32px;align-items:center;
@@ -169,15 +154,11 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
 .mag-article:nth-child(even){grid-template-columns:1fr 290px}
 .mag-article:nth-child(even) .comic-cutout{order:2}
 
-/* Комиксная вырезка с ч/б кино-фильтром и растровыми точками */
 .comic-cutout{
-  position:relative;
-  background:#f8fafc;
-  padding:10px 10px 14px;
+  position:relative;background:#f8fafc;padding:10px 10px 14px;
   border:3px solid #ffffff;
   box-shadow:8px 8px 0px #f472b6, 14px 14px 0px rgba(147,197,253,.45);
-  transform:rotate(-2.2deg);
-  transition:.3s ease;
+  transform:rotate(-2.2deg);transition:.3s ease;
 }
 .mag-article:nth-child(even) .comic-cutout{
   transform:rotate(2.2deg);
@@ -194,7 +175,6 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
   filter:grayscale(100%) contrast(138%) brightness(96%);
   display:block;
 }
-/* Полутоновая кино-сетка поверх ч/б фото */
 .comic-photo-wrap::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background-image:radial-gradient(rgba(0,0,0,.32) 1px,transparent 0);
@@ -220,13 +200,33 @@ h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
   background:rgba(255,255,255,.05);border-left:3px solid #93c5fd;
   margin-bottom:14px;font-size:.9rem;color:#e2e8f0;
 }
-.mag-quote{
-  font-family:'Bad Script',cursive;font-size:1.2rem;color:#fde68a;
-  padding-left:6px;
-}
+.mag-quote{font-family:'Bad Script',cursive;font-size:1.2rem;color:#fde68a;padding-left:6px}
 
 footer{
   margin-top:70px;padding:42px 0;border-top:1px solid rgba(255,255,255,.14);
   text-align:center;color:#cbbad9;font-size:.92rem;
 }
 .thanks{font-family:'Bad Script',cursive;font-size:1.6rem;color:#fde68a;margin-top:10px;text-shadow:0 0 16px rgba(244,114,182,.5)}
+
+@media(max-width:880px){
+  .grid3,.mag-article,.mag-article:nth-child(even){grid-template-columns:1fr}
+  .mag-article:nth-child(even) .comic-cutout{order:0}
+  .comic-cutout{max-width:300px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grain"></div>
+<canvas id="snowCanvas"></canvas>
+
+<div class="wrap">
+  <nav class="nav">
+    <div class="logo">✦ ТВОРЕЦ ЭПОХИ <span>// 26</span></div>
+    <a href="#tests" class="btn">Узнать себя</a>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">✦ Федеральный проект самоопределения молодёжи ✦</div>
+    <h1 class="cloud-mega">ТВОРЕЦ<br>ЭПОХИ</h1>
+    <div class="motion-act">
