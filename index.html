@@ -1,232 +1,428 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ТВОРЕЦ ЭПОХИ // 26 — Цифровой журнал самоопределения</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:#030206;color:#f8f5ff;overflow-x:hidden;line-height:1.65}
-h1,h2,h3,.logo{font-family:'Unbounded',sans-serif}
-.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3em}
-.hand{font-family:'Bad Script',cursive;font-size:1.15rem;color:#fde68a}
-.wrap{width:min(1160px,92%);margin:0 auto;position:relative;z-index:5}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТВОРЕЦ ЭПОХИ // 26 — Цифровой журнал самоопределения</title>
 
-.bg{
-  position:fixed;inset:0;z-index:0;
-  background:linear-gradient(-45deg,#020105,#190830,#061124,#2b0a29,#030206);
-  background-size:400% 400%;
-  animation:grad 11s ease infinite;
-}
-@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Cormorant+Garamond:ital,wght@1,500&family=Great+Vibes&family=Inter:wght@400;600&family=Unbounded:wght@400;700;900&display=swap&subset=cyrillic" rel="stylesheet">
 
-.grain{
-  position:fixed;inset:-10%;width:120%;height:120%;z-index:2;pointer-events:none;
-  opacity:.52;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://w3.org id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
-#snowCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #030206;
+      color: #f8f5ff;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
 
-.nav{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:15px 28px;margin-top:18px;border-radius:999px;
-  background:rgba(12,8,24,.78);backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,.18);
-}
-.logo{font-size:.95rem;font-weight:900;letter-spacing:.03em}
-.logo span{color:#f9a8d4}
+    h1, h2, h3, .logo { font-family: 'Unbounded', sans-serif; }
+    .serif { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3em; }
+    .hand  { font-family: 'Bad Script', cursive; font-size: 1.15rem; color: #fde68a; }
+    .wrap  { width: min(1140px, 92%); margin: 0 auto; position: relative; z-index: 5; }
 
-.btn{
-  display:inline-block;padding:15px 30px;border-radius:999px;
-  font-family:'Unbounded',sans-serif;font-size:.78rem;font-weight:700;
-  text-decoration:none;color:#090412;
-  background:linear-gradient(120deg,#fbcfe8 0%,#e0f2fe 50%,#fde68a 100%);
-  box-shadow:0 10px 28px rgba(244,114,182,.42),inset 0 2px 6px #fff;
-  transition:.25s;
-}
-.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 36px rgba(147,197,253,.55)}
+    .bg {
+      position: fixed; inset: 0; z-index: 0;
+      background: linear-gradient(-45deg, #020105, #190830, #061124, #2b0a29, #030206);
+      background-size: 400% 400%;
+      animation: grad 11s ease infinite;
+    }
+    @keyframes grad {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
 
-.hero{
-  min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  text-align:center;padding:48px 0 60px;position:relative;
-}
-.badge{
-  display:inline-block;padding:8px 20px;border-radius:999px;font-size:.78rem;
-  letter-spacing:.1em;text-transform:uppercase;color:#fbcfe8;
-  background:rgba(255,255,255,.06);border:1px solid rgba(249,168,212,.38);
-  margin-bottom:20px;
-}
+    .grain {
+      position: fixed; inset: -10%; width: 120%; height: 120%; z-index: 2;
+      pointer-events: none; opacity: .55; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
 
-.cloud-mega{
-  font-size:clamp(3.3rem,10.2vw,8.6rem);
-  font-weight:900;
-  line-height:.94;
-  text-transform:uppercase;
-  letter-spacing:-0.03em;
-  margin-bottom:10px;
-  background:
-    radial-gradient(circle at 20% 30%, #ffffff 0%, #fbcfe8 28%, transparent 55%),
-    radial-gradient(circle at 75% 25%, #bae6fd 0%, #93c5fd 35%, transparent 60%),
-    radial-gradient(circle at 50% 80%, #f9a8d4 0%, #e0f2fe 45%, #fbcfe8 100%);
-  background-color:#fbcfe8;
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 28px rgba(249,168,212,.55)) drop-shadow(0 14px 35px rgba(147,197,253,.45));
-  animation:cloudFloat 6s ease-in-out infinite alternate;
-}
-@keyframes cloudFloat{
-  0%{transform:translateY(0) scale(1)}
-  100%{transform:translateY(-8px) scale(1.015)}
-}
+    #snowCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 3; pointer-events: none;
+    }
 
-.motion-act{display:flex;flex-direction:column;align-items:center;margin:8px 0 26px;position:relative}
-.motion-line{
-  width:1.5px;height:42px;
-  background:linear-gradient(180deg,transparent,#f9a8d4,#bae6fd);
-  animation:lineDrop 2.4s ease-in-out infinite;
-}
-@keyframes lineDrop{
-  0%{transform:scaleY(0);transform-origin:top;opacity:0}
-  50%{transform:scaleY(1);transform-origin:top;opacity:1}
-  100%{transform:scaleY(0);transform-origin:bottom;opacity:0}
-}
-.calligraphy-word{
-  font-family:'Great Vibes','Bad Script',cursive;
-  font-size:clamp(3.2rem,7vw,5.6rem);
-  font-weight:400;line-height:1.05;transform:rotate(-5deg);
-  background:linear-gradient(120deg,#ffffff 10%,#fbcfe8 48%,#bae6fd 90%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 6px 24px rgba(249,168,212,.55));
-  animation:scriptReveal 3.2s ease-in-out infinite alternate;
-}
-@keyframes scriptReveal{
-  0%{letter-spacing:0.01em;transform:rotate(-5deg) translateY(0)}
-  100%{letter-spacing:0.05em;transform:rotate(-3deg) translateY(-5px)}
-}
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 28px; margin-top: 18px; border-radius: 999px;
+      background: rgba(12, 8, 24, .8);
+      -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .18);
+    }
+    .logo { font-size: .95rem; font-weight: 900; }
+    .logo span { color: #f9a8d4; }
 
-.desc{max-width:650px;margin:0 auto 34px;color:#d6c8e8;font-size:1.02rem}
+    .btn {
+      display: inline-block; padding: 15px 30px; border-radius: 999px;
+      font-family: 'Unbounded', sans-serif; font-size: .78rem; font-weight: 700;
+      text-decoration: none; color: #090412;
+      background: linear-gradient(120deg, #fbcfe8 0%, #e0f2fe 50%, #fde68a 100%);
+      box-shadow: 0 10px 28px rgba(244, 114, 182, .42), inset 0 2px 6px #fff;
+      transition: .25s;
+    }
+    .btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 36px rgba(147, 197, 253, .55); }
 
-.sec{padding:72px 0}
-.head{text-align:center;max-width:740px;margin:0 auto 46px}
-.tag{font-size:.75rem;font-weight:700;color:#fde68a;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
-.head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:12px}
-.head p{color:#c4b5d8}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .hero {
+      min-height: 90vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 44px 0 60px;
+    }
+    .badge {
+      display: inline-block; padding: 8px 20px; border-radius: 999px;
+      font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+      color: #fbcfe8; background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(249, 168, 212, .38); margin-bottom: 20px;
+    }
+    .cloud-mega {
+      font-size: clamp(3.4rem, 10.5vw, 8.8rem); font-weight: 900; line-height: .93;
+      text-transform: uppercase; letter-spacing: -.03em; margin-bottom: 10px;
+      background:
+        radial-gradient(circle at 20% 30%, #fff 0%, #fbcfe8 28%, transparent 55%),
+        radial-gradient(circle at 75% 25%, #bae6fd 0%, #93c5fd 35%, transparent 60%),
+        radial-gradient(circle at 50% 80%, #f9a8d4 0%, #e0f2fe 45%, #fbcfe8 100%);
+      background-color: #fbcfe8;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: url(#cloudPuff) drop-shadow(0 0 28px rgba(249, 168, 212, .55)) drop-shadow(0 14px 35px rgba(147, 197, 253, .45));
+      animation: cloudFloat 6s ease-in-out infinite alternate;
+    }
+    @keyframes cloudFloat {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(-8px) scale(1.015); }
+    }
 
-.wool{
-  position:relative;border-radius:36px;padding:30px;display:flex;flex-direction:column;
-  background:radial-gradient(circle at 25% 20%,rgba(251,207,232,.2),rgba(30,14,52,.78) 60%,rgba(8,4,16,.95));
-  backdrop-filter:blur(22px);border:1.5px solid rgba(255,255,255,.22);
-  box-shadow:0 24px 50px rgba(0,0,0,.85),0 0 32px rgba(244,114,182,.2),inset 0 0 28px rgba(255,255,255,.18);
-  transition:.3s;
-}
-.wool:hover{transform:translateY(-6px);box-shadow:0 30px 60px #000,0 0 46px rgba(186,230,253,.35),inset 0 0 34px rgba(255,255,255,.26)}
-.wool h3,.note h3{font-size:1.1rem;margin-bottom:10px}
-.wool p,.note p{color:#d2c3e4;font-size:.92rem;margin-bottom:22px}
-.wool .btn{margin-top:auto;width:100%;text-align:center}
+    .motion-act { display: flex; flex-direction: column; align-items: center; margin: 8px 0 26px; }
+    .motion-line {
+      width: 1.5px; height: 44px;
+      background: linear-gradient(180deg, transparent, #f9a8d4, #bae6fd);
+      animation: lineDrop 2.4s ease-in-out infinite;
+    }
+    @keyframes lineDrop {
+      0%   { transform: scaleY(0); transform-origin: top;    opacity: 0; }
+      50%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
 
-.note{
-  position:relative;border-radius:18px;padding:32px 26px 26px 48px;display:flex;flex-direction:column;
-  background-color:#0e0b16;
-  background-image:
-    linear-gradient(90deg,transparent 34px,rgba(244,114,182,.42) 34px,rgba(244,114,182,.42) 36px,transparent 36px),
-    repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(255,255,255,.08) 30px);
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:0 22px 45px rgba(0,0,0,.85);transition:.25s;
-}
-.note:hover{transform:rotate(-.8deg) translateY(-5px)}
-.clip{position:absolute;top:-12px;right:24px;font-size:1.5rem}
+    .calligraphy-word {
+      font-family: 'Great Vibes', 'Bad Script', cursive;
+      font-size: clamp(3.3rem, 7.2vw, 5.8rem); line-height: 1.05;
+      transform: rotate(-5deg);
+      background: linear-gradient(120deg, #fff 10%, #fbcfe8 48%, #bae6fd 90%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(249, 168, 212, .55));
+      animation: scriptReveal 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes scriptReveal {
+      from { letter-spacing: .01em; transform: rotate(-5deg) translateY(0); }
+      to   { letter-spacing: .05em; transform: rotate(-3deg) translateY(-5px); }
+    }
 
-.mag-spread{display:flex;flex-direction:column;gap:34px}
-.mag-article{
-  display:grid;grid-template-columns:290px 1fr;gap:32px;align-items:center;
-  padding:34px;border-radius:32px;
-  background:linear-gradient(145deg,rgba(22,12,40,.85),rgba(8,5,16,.95));
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:0 28px 60px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.18);
-  position:relative;
-}
-.mag-article:nth-child(even){grid-template-columns:1fr 290px}
-.mag-article:nth-child(even) .comic-cutout{order:2}
+    .desc { max-width: 650px; margin: 0 auto 34px; color: #d6c8e8; font-size: 1.02rem; }
 
-.comic-cutout{
-  position:relative;background:#f8fafc;padding:10px 10px 14px;
-  border:3px solid #ffffff;
-  box-shadow:8px 8px 0px #f472b6, 14px 14px 0px rgba(147,197,253,.45);
-  transform:rotate(-2.2deg);transition:.3s ease;
-}
-.mag-article:nth-child(even) .comic-cutout{
-  transform:rotate(2.2deg);
-  box-shadow:-8px 8px 0px #93c5fd, -14px 14px 0px rgba(244,114,182,.45);
-}
-.comic-cutout:hover{transform:rotate(0deg) scale(1.03)}
+    .sec  { padding: 68px 0; }
+    .head { text-align: center; max-width: 740px; margin: 0 auto 44px; }
+    .tag  { font-size: .75rem; font-weight: 700; color: #fde68a; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+    .head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-bottom: 12px; }
+    .head p  { color: #c4b5d8; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
-.comic-photo-wrap{
-  position:relative;width:100%;height:260px;overflow:hidden;background:#111;
-  border:2px solid #090412;
-}
-.comic-photo-wrap img{
-  width:100%;height:100%;object-fit:cover;object-position:top center;
-  filter:grayscale(100%) contrast(138%) brightness(96%);
-  display:block;
-}
-.comic-photo-wrap::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(rgba(0,0,0,.32) 1px,transparent 0);
-  background-size:4px 4px;
-}
-.comic-caption{
-  margin-top:8px;font-family:'Unbounded',sans-serif;font-size:.68rem;
-  font-weight:900;color:#090412;text-transform:uppercase;letter-spacing:.04em;
-  display:flex;justify-content:space-between;align-items:center;
-}
-.comic-sticker{
-  position:absolute;top:-14px;left:-12px;z-index:3;
-  background:#fde68a;color:#090412;border:2px solid #090412;
-  padding:4px 10px;font-family:'Unbounded',sans-serif;font-size:.65rem;font-weight:900;
-  transform:rotate(-6deg);box-shadow:3px 3px 0 #090412;
-}
+    .wool {
+      position: relative; border-radius: 36px; padding: 30px;
+      display: flex; flex-direction: column;
+      background: radial-gradient(circle at 25% 20%, rgba(251, 207, 232, .2), rgba(30, 14, 52, .78) 60%, rgba(8, 4, 16, .95));
+      -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255, 255, 255, .22);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, .85), 0 0 32px rgba(244, 114, 182, .2), inset 0 0 28px rgba(255, 255, 255, .18);
+      transition: .3s;
+    }
+    .wool:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 60px #000, 0 0 46px rgba(186, 230, 253, .35), inset 0 0 34px rgba(255, 255, 255, .26);
+    }
+    .wool h3, .note h3 { font-size: 1.1rem; margin-bottom: 10px; }
+    .wool p, .note p   { color: #d2c3e4; font-size: .92rem; margin-bottom: 22px; }
+    .wool .btn { margin-top: auto; width: 100%; text-align: center; }
 
-.mag-body h3{font-size:1.45rem;margin-bottom:8px;color:#fff}
-.mag-role-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:#fbcfe8;margin-bottom:14px}
-.mag-desc{color:#d8c9ea;font-size:.95rem;margin-bottom:16px}
-.mag-history-box{
-  padding:16px 20px;border-radius:18px;
-  background:rgba(255,255,255,.05);border-left:3px solid #93c5fd;
-  margin-bottom:14px;font-size:.9rem;color:#e2e8f0;
-}
-.mag-quote{font-family:'Bad Script',cursive;font-size:1.2rem;color:#fde68a;padding-left:6px}
+    .note {
+      position: relative; border-radius: 18px; padding: 32px 26px 26px 48px;
+      display: flex; flex-direction: column;
+      background-color: #0e0b16;
+      background-image:
+        linear-gradient(90deg, transparent 34px, rgba(244, 114, 182, .42) 34px, rgba(244, 114, 182, .42) 36px, transparent 36px),
+        repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(255, 255, 255, .08) 30px);
+      border: 1px solid rgba(255, 255, 255, .18);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, .85);
+      transition: .25s;
+    }
+    .note:hover { transform: rotate(-.8deg) translateY(-5px); }
+    .clip { position: absolute; top: -12px; right: 24px; font-size: 1.5rem; }
 
-footer{
-  margin-top:70px;padding:42px 0;border-top:1px solid rgba(255,255,255,.14);
-  text-align:center;color:#cbbad9;font-size:.92rem;
-}
-.thanks{font-family:'Bad Script',cursive;font-size:1.6rem;color:#fde68a;margin-top:10px;text-shadow:0 0 16px rgba(244,114,182,.5)}
+    .mag-spread { display: flex; flex-direction: column; gap: 34px; }
+    .mag-article {
+      display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center;
+      padding: 34px; border-radius: 32px;
+      background: linear-gradient(145deg, rgba(22, 12, 40, .85), rgba(8, 5, 16, .95));
+      border: 1px solid rgba(255, 255, 255, .18);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .18);
+    }
+    .mag-article:nth-child(even) { grid-template-columns: 1fr 280px; }
+    .mag-article:nth-child(even) .comic-cutout { order: 2; }
 
-@media(max-width:880px){
-  .grid3,.mag-article,.mag-article:nth-child(even){grid-template-columns:1fr}
-  .mag-article:nth-child(even) .comic-cutout{order:0}
-  .comic-cutout{max-width:300px;margin:0 auto}
-}
-</style>
+    .comic-cutout {
+      position: relative; background: #f8fafc; padding: 10px 10px 14px;
+      border: 3px solid #fff;
+      box-shadow: 8px 8px 0 #f472b6, 14px 14px 0 rgba(147, 197, 253, .45);
+      transform: rotate(-2.2deg); transition: .3s;
+    }
+    .mag-article:nth-child(even) .comic-cutout {
+      transform: rotate(2.2deg);
+      box-shadow: -8px 8px 0 #93c5fd, -14px 14px 0 rgba(244, 114, 182, .45);
+    }
+    .comic-cutout:hover,
+    .mag-article:nth-child(even) .comic-cutout:hover { transform: rotate(0) scale(1.03); }
+
+    .comic-photo-wrap { position: relative; width: 100%; height: 255px; overflow: hidden; background: #111; border: 2px solid #090412; }
+    .comic-photo-wrap img {
+      display: block; width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      filter: grayscale(100%) contrast(138%) brightness(96%);
+    }
+    .comic-photo-wrap::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(0, 0, 0, .32) 1px, transparent 0);
+      background-size: 4px 4px;
+    }
+    .comic-caption {
+      margin-top: 8px; font-family: 'Unbounded', sans-serif; font-size: .68rem;
+      font-weight: 900; color: #090412; text-transform: uppercase;
+      display: flex; justify-content: space-between;
+    }
+    .comic-sticker {
+      position: absolute; top: -14px; left: -12px; z-index: 3;
+      background: #fde68a; color: #090412; border: 2px solid #090412;
+      padding: 4px 10px; font-family: 'Unbounded', sans-serif;
+      font-size: .65rem; font-weight: 900;
+      transform: rotate(-6deg); box-shadow: 3px 3px 0 #090412;
+    }
+    .mag-body h3 { font-size: 1.4rem; margin-bottom: 6px; color: #fff; }
+    .mag-role-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: #fbcfe8; margin-bottom: 12px; }
+    .mag-desc { color: #d8c9ea; font-size: .94rem; margin-bottom: 14px; }
+    .mag-history-box {
+      padding: 15px 18px; border-radius: 16px; background: rgba(255, 255, 255, .05);
+      border-left: 3px solid #93c5fd; margin-bottom: 12px; font-size: .89rem; color: #e2e8f0;
+    }
+    .mag-quote { font-family: 'Bad Script', cursive; font-size: 1.18rem; color: #fde68a; }
+
+    footer {
+      margin-top: 70px; padding: 42px 0;
+      border-top: 1px solid rgba(255, 255, 255, .14);
+      text-align: center; color: #cbbad9; font-size: .92rem;
+    }
+    .thanks { font-family: 'Bad Script', cursive; font-size: 1.6rem; color: #fde68a; margin-top: 10px; text-shadow: 0 0 16px rgba(244, 114, 182, .5); }
+
+    @media (max-width: 880px) {
+      .grid3, .mag-article, .mag-article:nth-child(even) { grid-template-columns: 1fr; }
+      .mag-article:nth-child(even) .comic-cutout { order: 0; }
+      .comic-cutout { max-width: 290px; margin: 0 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
+
 <body>
-<div class="bg"></div>
-<div class="grain"></div>
-<canvas id="snowCanvas"></canvas>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="cloudPuff" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="8" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
 
-<div class="wrap">
-  <nav class="nav">
-    <div class="logo">✦ ТВОРЕЦ ЭПОХИ <span>// 26</span></div>
-    <a href="#tests" class="btn">Узнать себя</a>
-  </nav>
+  <div class="bg"></div>
+  <div class="grain"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-  <section class="hero">
-    <div class="badge">✦ Федеральный проект самоопределения молодёжи ✦</div>
-    <h1 class="cloud-mega">ТВОРЕЦ<br>ЭПОХИ</h1>
-    <div class="motion-act">
+  <div class="wrap">
+    <nav class="nav">
+      <div class="logo">✦ ТВОРЕЦ ЭПОХИ <span>// 26</span></div>
+      <a href="#tests" class="btn">Узнать себя</a>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">✦ Федеральный проект самоопределения молодёжи ✦</div>
+      <h1 class="cloud-mega">ТВОРЕЦ<br>ЭПОХИ</h1>
+      <div class="motion-act">
+        <div class="motion-line"></div>
+        <div class="calligraphy-word">Действуй!</div>
+      </div>
+      <p class="desc">Раскрой свой цифровой архетип</p>
+      <a href="#tests" class="btn">Выбрать тест</a>
+    </header>
+
+    <section class="sec" id="tests">
+      <div class="head">
+        <div class="tag">Тесты</div>
+        <h2>Узнай себя</h2>
+        <p>Выбери форму и пройди её за несколько минут.</p>
+      </div>
+      <div class="grid3">
+        <article class="wool">
+          <h3>Кто ты в эпохе?</h3>
+          <p>Короткий тест на склонности и сильные стороны.</p>
+          <a href="https://forms.yandex.ru/u/6b173a152c4f89be374bb1b8/" class="btn" data-form="t1" target="_blank" rel="noopener">Я готов!</a>
+        </article>
+        <article class="wool">
+          <h3>Мой путь</h3>
+          <p>Определи, какое направление тебе ближе.</p>
+          <a href="https://forms.yandex.ru/u/6b17435baeb3522b78d0acb0/" class="btn" data-form="t2" target="_blank" rel="noopener">Погнали!</a>
+        </article>
+        <article class="wool">
+          <h3>Моя команда</h3>
+          <p>Узнай, какую роль ты играешь в коллективе.</p>
+          <a href="https://forms.yandex.ru/u/6b1747109029028e5e941145/" class="btn" data-form="t3" target="_blank" rel="noopener">Вперёд!</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="tips">
+      <div class="head">
+        <div class="tag">Заметки</div>
+        <h2>Советы на пути</h2>
+      </div>
+      <div class="grid3">
+        <article class="note"><span class="clip">📌</span>
+          <h3>Совет №1</h3>
+          <p class="hand">Не бойся пробовать: ошибка — тоже опыт.</p>
+        </article>
+        <article class="note"><span class="clip">📎</span>
+          <h3>Совет №2</h3>
+          <p class="hand">Записывай идеи сразу, пока они свежие.</p>
+        </article>
+        <article class="note"><span class="clip">📍</span>
+          <h3>Совет №3</h3>
+          <p class="hand">Найди единомышленников — вместе легче.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="stories">
+      <div class="head">
+        <div class="tag">Журнал</div>
+        <h2>Образы эпохи</h2>
+        <p>Три образа творцов — найди среди них себя.</p>
+      </div>
+      <div class="mag-spread">
+        <article class="mag-article">
+          <figure class="comic-cutout">
+            <span class="comic-sticker">№ 1</span>
+            <div class="comic-photo-wrap"><img src="photos/1.jpg" alt="Художник слова" loading="lazy" width="280" height="255"></div>
+            <figcaption class="comic-caption"><span>Художник слова</span><span>26</span></figcaption>
+          </figure>
+          <div class="mag-body">
+            <h3>Художник слова</h3>
+            <div class="mag-role-sub">Автор и рассказчик</div>
+            <p class="mag-desc">Создаёт смыслы, которые остаются с людьми надолго.</p>
+            <div class="mag-history-box">Начинал с дневника и школьной стенгазеты, а пришёл к собственным проектам.</div>
+            <p class="mag-quote">«Говорить — значит создавать мир.»</p>
+            <a href="https://forms.yandex.ru/u/6b173a152c4f89be374bb1b8/" class="btn" data-form="t1" target="_blank" rel="noopener" style="margin-top:16px">Я готов!</a>
+          </div>
+        </article>
+        <article class="mag-article">
+          <figure class="comic-cutout">
+            <span class="comic-sticker">№ 2</span>
+            <div class="comic-photo-wrap"><img src="photos/2.jpg" alt="Инженер будущего" loading="lazy" width="280" height="255"></div>
+            <figcaption class="comic-caption"><span>Инженер будущего</span><span>26</span></figcaption>
+          </figure>
+          <div class="mag-body">
+            <h3>Инженер будущего</h3>
+            <div class="mag-role-sub">Технолог и изобретатель</div>
+            <p class="mag-desc">Превращает идеи в работающие вещи и сервисы.</p>
+            <div class="mag-history-box">Первые проекты — робот из конструктора и школьный сайт.</div>
+            <p class="mag-quote">«Любая проблема — это задача на изобретение.»</p>
+            <a href="https://forms.yandex.ru/u/6b17435baeb3522b78d0acb0/" class="btn" data-form="t2" target="_blank" rel="noopener" style="margin-top:16px">Погнали!</a>
+          </div>
+        </article>
+        <article class="mag-article">
+          <figure class="comic-cutout">
+            <span class="comic-sticker">№ 3</span>
+            <div class="comic-photo-wrap"><img src="photos/3.jpg" alt="Лидер перемен" loading="lazy" width="280" height="255"></div>
+            <figcaption class="comic-caption"><span>Лидер перемен</span><span>26</span></figcaption>
+          </figure>
+          <div class="mag-body">
+            <h3>Лидер перемен</h3>
+            <div class="mag-role-sub">Организатор и наставник</div>
+            <p class="mag-desc">Собирает людей вокруг общей цели и ведёт команду.</p>
+            <div class="mag-history-box">Путь начался со школьного совета и первого волонтёрского проекта.</div>
+            <p class="mag-quote">«Один человек начинает, команда меняет мир.»</p>
+            <a href="https://forms.yandex.ru/u/6b1747109029028e5e941145/" class="btn" data-form="t3" target="_blank" rel="noopener" style="margin-top:16px">Вперёд!</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Творец эпохи</p>
+      <a href="#tests" class="btn" style="margin-top:14px">К тестам</a>
+      <p class="thanks">Спасибо, что ты с нами!</p>
+    </footer>
+  </div>
+
+  <script>
+    const FORMS = {
+      t1: 'https://forms.yandex.ru/u/6b173a152c4f89be374bb1b8/',
+      t2: 'https://forms.yandex.ru/u/6b17435baeb3522b78d0acb0/',
+      t3: 'https://forms.yandex.ru/u/6b1747109029028e5e941145/'
+    };
+    document.querySelectorAll('[data-form]').forEach(a => {
+      if (FORMS[a.dataset.form]) a.href = FORMS[a.dataset.form];
+    });
+  </script>
+  <script>
+    (() => {
+      const canvas = document.getElementById('snowCanvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let w, h, flakes = [];
+      const resize = () => {
+        w = canvas.width = innerWidth;
+        h = canvas.height = innerHeight;
+        flakes = Array.from({ length: Math.min(140, Math.floor(w / 9)) }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          r: Math.random() * 2.2 + .6, s: Math.random() * .8 + .3, d: Math.random() * Math.PI * 2
+        }));
+      };
+      addEventListener('resize', resize);
+      resize();
+
+      const draw = () => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255,255,255,.8)';
+        for (const f of flakes) {
+          f.d += .01;
+          f.y += f.s;
+          f.x += Math.sin(f.d) * .4;
+          if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      };
+      draw();
+    })();
+  </script>
+</body>
+</html>
